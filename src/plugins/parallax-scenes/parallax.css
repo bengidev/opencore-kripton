@@ -1,0 +1,75 @@
+/* OpenCore Kripton 14-Scene Pointer-Tracking Parallax Wallpaper — token-driven CSS only */
+
+.zr-parallax {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.zr-parallax__layer {
+  position: absolute;
+  inset: -16px;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.zr-parallax__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.zr-parallax__layers {
+  position: absolute;
+  inset: -32px;
+}
+
+.zr-parallax__layers--hidden {
+  opacity: 0;
+}
+
+.zr-parallax__pixel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Uniform top/full-frame scrim matching scene-dark.png & scene-light.png */
+.zr-parallax__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kripton-wall-scrim);
+}
+
+/* Soft bottom gradient veil into window surface */
+.zr-parallax__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 32%, var(--kripton-wall-veil) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-parallax__layer {
+    transform: translate3d(0, 0, 0) !important;
+    will-change: auto;
+  }
+}
+
+:root[data-reduced-motion="true"] .zr-parallax__layer {
+  transform: translate3d(0, 0, 0) !important;
+  will-change: auto;
+}
