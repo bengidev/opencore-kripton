@@ -1,0 +1,792 @@
+/* OpenCore Kripton Built-in Git Plugin UI — strictly OpenCore Kripton CSS custom properties */
+
+.zr-git {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+}
+
+/* ---------- Top Bar: Branch Picker & Sub-tabs ---------- */
+
+.zr-git__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  padding: var(--kripton-space-tight) var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-base);
+}
+
+.zr-git__branch-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kripton-space-tight);
+  max-width: 200px;
+  height: calc(var(--control-height) - var(--space-1));
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--kripton-inset-bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover-duration-ms) var(--motion-hover-ease),
+    border-color var(--motion-hover-duration-ms) var(--motion-hover-ease);
+}
+
+.zr-git__branch-trigger:hover {
+  background: var(--hover);
+  border-color: var(--border-strong);
+}
+
+.zr-git__branch-trigger:focus-visible {
+  outline: var(--kripton-focus-width) solid var(--kripton-focus-ring);
+  outline-offset: var(--kripton-focus-offset);
+}
+
+.zr-git__branch-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zr-git__branch-popover {
+  min-width: 220px;
+  padding: var(--space-1);
+}
+
+.zr-git__branch-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+}
+
+.zr-git__branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.zr-git__branch-option {
+  display: flex;
+  align-items: center;
+  gap: var(--kripton-space-tight);
+  width: 100%;
+  min-height: calc(var(--control-height) - var(--space-1));
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover-duration-ms) var(--motion-hover-ease),
+    color var(--motion-hover-duration-ms) var(--motion-hover-ease);
+}
+
+.zr-git__branch-option:hover {
+  background: var(--hover);
+  color: var(--text-primary);
+}
+
+.zr-git__branch-option[data-active="true"] {
+  background: var(--kripton-selected-flat-bg);
+  color: var(--text-primary);
+}
+
+.zr-git__branch-option--create {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+.zr-git__branch-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zr-git__branch-divider {
+  height: 1px;
+  margin: var(--kripton-space-tight) 0;
+  background: var(--border-subtle);
+}
+
+.zr-git__branch-create {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--kripton-space-tight);
+}
+
+.zr-git__branch-create-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.zr-git__subtabs {
+  flex-shrink: 0;
+}
+
+/* ---------- Changes Layout & Sidebar ---------- */
+
+.zr-git__changes-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zr-git__sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  max-height: 48%;
+  min-height: 150px;
+  min-width: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--kripton-inset-bg);
+}
+
+.zr-git__commit-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.zr-git__commit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.zr-git__commit-hint {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.zr-git__error {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--danger);
+}
+
+.zr-git__groups {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-1);
+}
+
+.zr-git__group-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.zr-git__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+}
+
+.zr-git__group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--kripton-space-hair) var(--space-1);
+}
+
+.zr-git__group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kripton-space-tight);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+}
+
+.zr-git__group-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kripton-space-hair);
+}
+
+.zr-git__group-empty {
+  margin: 0;
+  padding: var(--kripton-space-tight) var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.zr-git__entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zr-git__entry-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kripton-space-hair);
+  border-radius: var(--radius-sm);
+  padding-right: var(--kripton-space-hair);
+  transition: background-color var(--motion-hover-duration-ms) var(--motion-hover-ease);
+}
+
+.zr-git__entry-row:hover {
+  background: var(--hover);
+}
+
+.zr-git__entry-row[data-selected="true"] {
+  background: var(--kripton-selected-flat-bg);
+}
+
+.zr-git__entry-main {
+  display: flex;
+  align-items: center;
+  gap: var(--kripton-space-tight);
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--control-height) - var(--kripton-space-tight));
+  padding: 0 var(--space-1) 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.zr-git__entry-row[data-selected="true"] .zr-git__entry-main,
+.zr-git__entry-main:hover {
+  color: var(--text-primary);
+}
+
+.zr-git__entry-main:focus-visible {
+  outline: var(--kripton-focus-width) solid var(--kripton-focus-ring);
+  outline-offset: var(--kripton-focus-offset);
+}
+
+.zr-git__entry-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.zr-git__status {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.zr-git__status--added {
+  color: var(--kripton-git-added);
+}
+
+.zr-git__status--modified {
+  color: var(--kripton-git-modified);
+}
+
+.zr-git__status--deleted {
+  color: var(--kripton-git-deleted);
+}
+
+.zr-git__status--untracked {
+  color: var(--kripton-git-untracked);
+}
+
+.zr-git__status--renamed {
+  color: var(--kripton-git-renamed);
+}
+
+.zr-git__entry-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kripton-space-hair);
+  flex-shrink: 0;
+}
+
+.zr-git__clean {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+}
+
+.zr-git__clean-icon,
+.zr-diff__empty-icon,
+.zr-git-history__empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-base);
+  color: var(--text-secondary);
+}
+
+.zr-git__clean-title,
+.zr-diff__empty-title,
+.zr-git-history__empty-title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.zr-git__clean-desc,
+.zr-diff__empty-desc,
+.zr-git-history__empty-desc {
+  margin: 0;
+  max-width: 260px;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.zr-git__clean-desc code {
+  padding: 0 var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--kripton-code-wash);
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+/* ---------- Diff Viewer ---------- */
+
+.zr-git__diff-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zr-diff {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zr-diff__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  padding: var(--kripton-space-tight) var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-base);
+}
+
+.zr-diff__file {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kripton-space-tight);
+  min-width: 0;
+  flex: 1;
+}
+
+.zr-diff__path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+}
+
+.zr-diff__stats {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kripton-space-tight);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.zr-diff__stat-add {
+  color: var(--kripton-syntax-inserted);
+}
+
+.zr-diff__stat-del {
+  color: var(--kripton-syntax-deleted);
+}
+
+.zr-diff__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.zr-diff__scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.zr-diff__body {
+  min-width: max-content;
+  padding-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-md);
+  color: var(--kripton-syntax-text);
+  tab-size: 2;
+}
+
+.zr-diff[data-diff-mode="split"] .zr-diff__body {
+  width: 100%;
+  min-width: 0;
+}
+
+.zr-diff__hunk-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.zr-diff__hunk {
+  padding: var(--kripton-space-hair) var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--kripton-inset-bg);
+  color: var(--kripton-syntax-hunk);
+  font-size: var(--font-size-xs);
+}
+
+.zr-diff__line {
+  display: flex;
+  align-items: baseline;
+  min-height: var(--font-line-md);
+  padding-right: var(--space-3);
+}
+
+.zr-diff__line--add {
+  background: var(--kripton-tone-success-wash);
+  box-shadow: inset 2px 0 0 var(--kripton-diff-added);
+}
+
+.zr-diff__line--del {
+  background: var(--kripton-tone-danger-wash);
+  box-shadow: inset 2px 0 0 var(--kripton-diff-removed);
+}
+
+.zr-diff__split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: var(--font-line-md);
+}
+
+.zr-diff__split-cell {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+  padding-right: var(--space-1);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.zr-diff__split-cell .zr-diff__lnum {
+  min-width: 3ch;
+  width: 3ch;
+  padding-right: var(--space-1);
+}
+
+.zr-diff__split-cell .zr-diff__marker {
+  width: 1.5ch;
+}
+
+.zr-diff__split-cell .zr-diff__code {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.zr-diff__split-cell:last-child {
+  border-right: 0;
+}
+
+.zr-diff__split-cell--add {
+  background: var(--kripton-tone-success-wash);
+  box-shadow: inset 2px 0 0 var(--kripton-diff-added);
+}
+
+.zr-diff__split-cell--del {
+  background: var(--kripton-tone-danger-wash);
+  box-shadow: inset 2px 0 0 var(--kripton-diff-removed);
+}
+
+.zr-diff__split-cell--empty {
+  background: var(--kripton-inset-bg);
+}
+
+.zr-diff__lnum {
+  min-width: 3.5ch;
+  width: 4ch;
+  flex-shrink: 0;
+  padding-right: var(--space-2);
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+.zr-diff__marker {
+  width: 2ch;
+  flex-shrink: 0;
+  text-align: center;
+  user-select: none;
+  font-weight: var(--font-weight-semibold);
+}
+
+.zr-diff__marker.kripton-syntax-inserted {
+  color: var(--kripton-syntax-inserted);
+}
+
+.zr-diff__marker.kripton-syntax-deleted {
+  color: var(--kripton-syntax-deleted);
+}
+
+.zr-diff__code {
+  white-space: pre;
+}
+
+/* ---------- History Graph ---------- */
+
+.zr-git__history-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zr-git-history {
+  flex: 1;
+  min-height: 0;
+}
+
+.zr-git-history__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.zr-git-history__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+}
+
+.zr-git-history__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.zr-git-history__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0 var(--space-2) 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-hover-duration-ms) var(--motion-hover-ease);
+}
+
+.zr-git-history__row:hover {
+  background: var(--hover);
+  color: var(--text-primary);
+}
+
+.zr-git-history__row[data-selected="true"] {
+  background: var(--kripton-selected-flat-bg);
+  color: var(--text-primary);
+}
+
+.zr-git-history__row:focus-visible {
+  outline: var(--kripton-focus-width) solid var(--kripton-focus-ring);
+  outline-offset: var(--kripton-focus-offset);
+}
+
+.zr-git-history__graph {
+  flex-shrink: 0;
+  display: block;
+}
+
+.zr-git-history__rail {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.zr-git-history__rail--branch {
+  stroke: var(--accent);
+}
+
+.zr-git-history__node {
+  fill: var(--accent);
+  stroke: var(--surface-base);
+  stroke-width: 1.5;
+}
+
+.zr-git-history__node--merge {
+  fill: var(--kripton-git-renamed);
+}
+
+.zr-git-history__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: var(--kripton-space-hair) 0;
+}
+
+.zr-git-history__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.zr-git-history__message {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.zr-git-history__hash {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--kripton-git-renamed);
+}
+
+.zr-git-history__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.zr-git-history__files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+  margin: var(--kripton-space-hair) var(--space-2) var(--space-1) var(--space-5);
+  padding: var(--kripton-space-tight) var(--space-2);
+  border-left: 1px solid var(--border);
+}
+
+.zr-git-history__file {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kripton-space-tight);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+/* ---------- Wide / Expanded Side-by-Side Layout ---------- */
+
+@container right-panel (min-width: 560px) {
+  .zr-git__changes-layout {
+    flex-direction: row;
+  }
+
+  .zr-git__sidebar {
+    width: var(--layout-fit-policy-files-min);
+    max-height: none;
+    height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-git__branch-trigger,
+  .zr-git__branch-option,
+  .zr-git__entry-row,
+  .zr-git-history__row {
+    transition-duration: var(--motion-reduced-move-ms);
+  }
+}
+
+:root[data-reduced-motion="true"] .zr-git__branch-trigger,
+:root[data-reduced-motion="true"] .zr-git__branch-option,
+:root[data-reduced-motion="true"] .zr-git__entry-row,
+:root[data-reduced-motion="true"] .zr-git-history__row {
+  transition-duration: var(--motion-reduced-move-ms);
+}
