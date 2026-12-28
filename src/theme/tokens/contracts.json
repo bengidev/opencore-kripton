@@ -1,0 +1,683 @@
+{
+  "accents": [
+    {
+      "id": "default",
+      "dark": "#9277b0",
+      "light": "#7a55c4"
+    },
+    {
+      "id": "kripton",
+      "dark": "#ad98fe",
+      "light": "#7c5fd0"
+    },
+    {
+      "id": "orange",
+      "dark": "#f4925e",
+      "light": "#c25a14"
+    },
+    {
+      "id": "amber",
+      "dark": "#e9a64b",
+      "light": "#b47501"
+    },
+    {
+      "id": "green",
+      "dark": "#73c580",
+      "light": "#329248"
+    },
+    {
+      "id": "cyan",
+      "dark": "#51bfce",
+      "light": "#058a98"
+    },
+    {
+      "id": "blue",
+      "dark": "#74acfe",
+      "light": "#3375d4"
+    },
+    {
+      "id": "pink",
+      "dark": "#ec83b7",
+      "light": "#b84984"
+    }
+  ],
+  "dock": {
+    "GAP": 8,
+    "FOOTER": 32,
+    "REST": 81,
+    "TITLE_H": 38,
+    "LIFT": 48,
+    "SIDES": 32,
+    "HERO_OFFSET": -29.0,
+    "PAGE_PAD": 40
+  },
+  "rpcNamespaces": {
+    "about": [
+      "apply",
+      "check"
+    ],
+    "account": [
+      "cancel",
+      "card",
+      "check_username",
+      "choose_org",
+      "claim_username",
+      "create_org",
+      "delete",
+      "delete_image",
+      "delete_signed_in",
+      "invitations",
+      "invite",
+      "keep_chats_local",
+      "keeps_chats_local",
+      "me",
+      "members",
+      "onboarded",
+      "onboarding",
+      "orgs",
+      "photo_file",
+      "photo_size",
+      "remove_member",
+      "remove_photo",
+      "rename",
+      "rename_org",
+      "resend_invite",
+      "revoke_invite",
+      "revoke_key",
+      "set_photo",
+      "set_role",
+      "set_title",
+      "sign_in",
+      "sign_out",
+      "signing_keys",
+      "upload_image",
+      "username"
+    ],
+    "acp_registry": [
+      "add",
+      "add_own",
+      "env_get",
+      "env_set",
+      "load",
+      "remove"
+    ],
+    "agents": [
+      "add_key",
+      "cancel",
+      "complete",
+      "dismiss",
+      "dismiss_reset",
+      "install",
+      "load",
+      "open_page",
+      "refresh_device",
+      "remove",
+      "rename",
+      "set_enabled",
+      "set_key",
+      "set_update_policy",
+      "sign_in",
+      "sign_out",
+      "switch",
+      "switch_on",
+      "target",
+      "update",
+      "use_reset",
+      "watch_device"
+    ],
+    "app": [
+      "onboard",
+      "open_main",
+      "quit_words"
+    ],
+    "appshots": [
+      "refresh",
+      "request"
+    ],
+    "billing": [
+      "checkout",
+      "portal",
+      "status"
+    ],
+    "chat": [
+      "catalog",
+      "catalog_on",
+      "configure",
+      "create_failed",
+      "created",
+      "creating",
+      "image_previewable",
+      "interrupt",
+      "invocations",
+      "open",
+      "open_lane",
+      "paste_image",
+      "question_back",
+      "queue",
+      "queue_edit",
+      "queue_finish",
+      "refs",
+      "remove_held",
+      "reply_blocks",
+      "reply_run",
+      "reply_run_of",
+      "respond",
+      "respond_child",
+      "retry",
+      "send",
+      "stop_task",
+      "stop_waiting",
+      "tool_blob",
+      "tool_output",
+      "unwarm",
+      "warm",
+      "warm_cleared",
+      "warm_taken"
+    ],
+    "cloud": [
+      "branches",
+      "repos",
+      "retry",
+      "sessions",
+      "set_machine",
+      "set_reach",
+      "set_session_reach",
+      "sleep",
+      "status",
+      "usage",
+      "wake"
+    ],
+    "dictation": [
+      "call",
+      "composing",
+      "guard"
+    ],
+    "editor_menu": [
+      "at"
+    ],
+    "engine": [
+      "restart"
+    ],
+    "errors": [
+      "get",
+      "set"
+    ],
+    "favicon": [
+      "fetch"
+    ],
+    "files": [
+      "artwork",
+      "attachment",
+      "chat_image",
+      "create",
+      "delete",
+      "frames",
+      "image",
+      "list",
+      "move",
+      "open_external",
+      "read",
+      "reveal",
+      "search",
+      "search_content",
+      "unwatch",
+      "watch",
+      "write"
+    ],
+    "fonts": [
+      "list"
+    ],
+    "github": [
+      "cancel",
+      "choose",
+      "connect",
+      "disconnect",
+      "forget",
+      "load",
+      "open"
+    ],
+    "haptic": [
+      "step"
+    ],
+    "home": [
+      "actions",
+      "delete_action",
+      "run_action",
+      "save_action"
+    ],
+    "image": [
+      "copy",
+      "reveal"
+    ],
+    "math": [
+      "layout"
+    ],
+    "mcp": [
+      "cancel_auth",
+      "delete",
+      "disconnect_auth",
+      "refresh",
+      "resolve_request",
+      "set_enabled",
+      "start_auth",
+      "upsert"
+    ],
+    "mermaid": [
+      "render"
+    ],
+    "notifications": [
+      "get",
+      "set"
+    ],
+    "plugins": [
+      "check_updates",
+      "decide",
+      "install",
+      "menu",
+      "new",
+      "open_folder",
+      "reinstall",
+      "remove",
+      "remove_tampered",
+      "review",
+      "set_off",
+      "setting_folder",
+      "setting_set",
+      "sign",
+      "target",
+      "update"
+    ],
+    "previews": [
+      "unwatch",
+      "watch"
+    ],
+    "projects": [
+      "clone",
+      "create",
+      "delete",
+      "drives",
+      "folders",
+      "release_home",
+      "search_home"
+    ],
+    "sessions": [
+      "archive",
+      "collapse",
+      "create",
+      "delete",
+      "deleted_with",
+      "fork",
+      "link",
+      "places",
+      "remove_device",
+      "rename",
+      "rename_device",
+      "rename_project",
+      "seen",
+      "set_project_icon",
+      "sleep",
+      "unarchive"
+    ],
+    "settings": [
+      "engine"
+    ],
+    "templates": [
+      "check_updates",
+      "create",
+      "decide",
+      "delete",
+      "duplicate",
+      "export",
+      "failed",
+      "import",
+      "open_folder",
+      "review",
+      "update",
+      "use"
+    ],
+    "terminal": [
+      "claimed",
+      "close",
+      "command",
+      "start",
+      "status",
+      "write"
+    ],
+    "themes": [
+      "choose",
+      "import",
+      "remove",
+      "rename"
+    ],
+    "updates": [
+      "apply_kripton",
+      "run"
+    ],
+    "visuals": [
+      "draw",
+      "event",
+      "frame",
+      "get",
+      "open",
+      "release"
+    ],
+    "wallpaper": [
+      "keep"
+    ],
+    "window": [
+      "switching"
+    ],
+    "kripton": [
+      "compose.insert",
+      "open"
+    ]
+  },
+  "sharedKeys": [
+    "about",
+    "account",
+    "acp_registry",
+    "agents",
+    "agents.logins",
+    "agents.on_device",
+    "app.closing",
+    "app.link",
+    "app.menu_commands",
+    "appshots.captured",
+    "appshots.failed",
+    "appshots.state",
+    "chat.ask_details",
+    "chat.asks",
+    "chat.catalog",
+    "chat.compact",
+    "chat.composer.atoms",
+    "chat.composer.cargo",
+    "chat.composer.chips_made",
+    "chat.composer.chosen",
+    "chat.composer.drafts",
+    "chat.composer.here",
+    "chat.composer.open_model",
+    "chat.composer.picks",
+    "chat.composer.quotes",
+    "chat.composer.shown",
+    "chat.composer.text",
+    "chat.draft",
+    "chat.dropping",
+    "chat.dropping_own",
+    "chat.messages",
+    "chat.pills.at_foot.page",
+    "chat.session",
+    "chat.subagents",
+    "chat.transcript.anchor",
+    "chat.transcript.offset",
+    "chat.transcript.places",
+    "chat.transcript.session",
+    "chat.watching",
+    "consent",
+    "dictation",
+    "dictation_download",
+    "dictation_levels",
+    "engine.interface",
+    "engine.update",
+    "files.events",
+    "files.git",
+    "github",
+    "mcp.auth",
+    "mcp.servers",
+    "onboarding.arrived",
+    "onboarding.epoch",
+    "onboarding.height",
+    "onboarding.prepare_hidden",
+    "onboarding.radius",
+    "onboarding.replay",
+    "onboarding.start.signin",
+    "onboarding.welcome",
+    "onboarding.width",
+    "platform",
+    "plugins",
+    "plugins.drafts",
+    "plugins.hide_emails",
+    "plugins.menus",
+    "plugins.new_chat_model",
+    "plugins.pages",
+    "plugins.profile",
+    "plugins.remote",
+    "plugins.request",
+    "plugins.settings",
+    "previews",
+    "sessions",
+    "sidebar.filter",
+    "sidebar.filter_by",
+    "sidebar.view",
+    "split.dragging",
+    "split.grouped",
+    "template_consent",
+    "templates",
+    "themes.library",
+    "trace.transcript",
+    "updates",
+    "visuals",
+    "window.blur",
+    "window.onboarding",
+    "kripton.appearance.dark",
+    "kripton.device",
+    "kripton.devices",
+    "kripton.draft",
+    "kripton.locale.en",
+    "kripton.page_session",
+    "kripton.profile_id",
+    "kripton.project",
+    "kripton.route",
+    "kripton.session",
+    "zgx.window.active",
+    "zgx.window.shown"
+  ],
+  "builtins": {
+    "git": {
+      "id": "git",
+      "name": "Git",
+      "version": "1.0.0",
+      "description": "A chat's changes and history, on the device its checkout is on: stage, discard, commit, push and switch branches, as git does.",
+      "icon": "icon.svg",
+      "entry": "init.luau",
+      "service": "service.luau",
+      "permissions": [
+        "ui.add",
+        "sessions.read",
+        "files.read",
+        "panel.tabs",
+        "service",
+        "commands",
+        "clipboard",
+        "compose"
+      ],
+      "commands": [
+        "git"
+      ]
+    },
+    "github": {
+      "id": "github",
+      "name": "GitHub",
+      "version": "1.0.0",
+      "description": "Your sessions' pull requests: each one's state beside its title in the sidebar, and the pull request itself in a chat's panel.",
+      "icon": "icon.svg",
+      "entry": "init.luau",
+      "permissions": [
+        "ui.add",
+        "sessions.read",
+        "files.read",
+        "panel.tabs",
+        "navigate",
+        "links.open",
+        "pages.add",
+        "notifications",
+        "network",
+        "github",
+        "commands",
+        "clipboard"
+      ],
+      "commands": [
+        "gh",
+        "git"
+      ],
+      "settings": [
+        {
+          "id": "open_pr_links",
+          "kind": "switch",
+          "label": "Open pull request links in Kripton",
+          "description": "A pull request link in a chat opens here, beside the chat. Off, it opens where your other links do.",
+          "default": true
+        }
+      ]
+    },
+    "parallax-scenes": {
+      "id": "parallax-scenes",
+      "name": "Parallax scenes",
+      "version": "1.0.0",
+      "description": "Kripton's member-card scenes behind a new chat, each layer moving with the pointer.",
+      "icon": "icon.svg",
+      "entry": "init.luau",
+      "permissions": [
+        "ui.change"
+      ],
+      "ui": {
+        "change": [
+          "#new-chat-background"
+        ]
+      },
+      "settings_description": "Kripton's member-card scenes behind a new chat. Use it as the wallpaper here; Kripton's effect is drawn over the scene.",
+      "settings": [
+        {
+          "kind": "wallpaper",
+          "section": "Wallpaper"
+        },
+        {
+          "id": "scene",
+          "kind": "choice",
+          "style": "select",
+          "section": "Scene",
+          "label": "Scene",
+          "description": "What a new chat opens on.",
+          "default": "violet-dusk",
+          "options": [
+            {
+              "value": "shuffle",
+              "label": "Shuffle",
+              "description": "Another scene each time a new chat opens."
+            },
+            {
+              "value": "violet-dusk",
+              "label": "Dusk"
+            },
+            {
+              "value": "aurora",
+              "label": "Aurora"
+            },
+            {
+              "value": "blossom",
+              "label": "Blossom"
+            },
+            {
+              "value": "lighthouse",
+              "label": "Lighthouse"
+            },
+            {
+              "value": "canyon",
+              "label": "Canyon"
+            },
+            {
+              "value": "lotus",
+              "label": "Lotus"
+            },
+            {
+              "value": "icebergs",
+              "label": "Icebergs"
+            },
+            {
+              "value": "wheat",
+              "label": "Wheat"
+            },
+            {
+              "value": "volcano",
+              "label": "Volcano"
+            },
+            {
+              "value": "terraces",
+              "label": "Terraces"
+            },
+            {
+              "value": "surf",
+              "label": "Surf"
+            },
+            {
+              "value": "saturnine",
+              "label": "Saturnine"
+            },
+            {
+              "value": "rooftops",
+              "label": "Rooftops"
+            },
+            {
+              "value": "station",
+              "label": "Station"
+            }
+          ]
+        },
+        {
+          "id": "parallax",
+          "kind": "choice",
+          "style": "segmented",
+          "section": "Motion",
+          "label": "Parallax",
+          "description": "How far the layers move with the pointer.",
+          "default": "normal",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off",
+              "description": "The scene holds still."
+            },
+            {
+              "value": "subtle",
+              "label": "Subtle"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "deep",
+              "label": "Deep"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "settingsSections": [
+    "General",
+    "Appearance",
+    "Activity",
+    "Notifications",
+    "Voice",
+    "Files",
+    "Browsing",
+    "History",
+    "Shortcuts",
+    "Appshots",
+    "Providers",
+    "MCP",
+    "Devices",
+    "Projects",
+    "Members",
+    "Account",
+    "Cloud",
+    "Billing",
+    "About & updates",
+    "Archived",
+    "Plugins",
+    "Themes",
+    "Templates",
+    "GitHub",
+    "Parallax scenes"
+  ]
+}
