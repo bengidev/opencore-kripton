@@ -1,0 +1,755 @@
+/* OpenCore Kripton 4-Step Onboarding Flow — strictly driven by generated CSS custom properties */
+
+.zr-onboarding-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: var(--kripton-dialog-scrim);
+  backdrop-filter: blur(var(--kripton-menu-blur));
+}
+
+.zr-onboarding-backdrop--standalone {
+  padding: 0;
+  background: var(--kripton-dialog-solid);
+  backdrop-filter: none;
+}
+
+.zr-onboarding {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 680px;
+  height: 500px;
+  max-width: calc(100vw - var(--space-8));
+  max-height: calc(100vh - var(--space-8));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--kripton-dialog-radius);
+  background: color-mix(in srgb, var(--kripton-dialog-solid) 94%, var(--kripton-dialog-tint));
+  box-shadow: var(--kripton-dialog-shadow);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.zr-onboarding--standalone {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--kripton-dialog-solid);
+  box-shadow: none;
+}
+
+.zr-onboarding__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding-top: var(--space-6);
+  flex-shrink: 0;
+}
+
+.zr-onboarding__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--text-tertiary);
+  opacity: 0.45;
+  transition:
+    opacity var(--motion-core-base-ms) var(--motion-core-ease),
+    background-color var(--motion-core-base-ms) var(--motion-core-ease);
+}
+
+.zr-onboarding__dot--active {
+  width: 22px;
+  background: var(--text-primary);
+  opacity: 1;
+}
+
+.zr-onboarding__content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.zr-onboarding__step {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-7) var(--space-5);
+}
+
+.zr-onboarding__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.zr-onboarding__title {
+  margin: 0;
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-xxl);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+}
+
+.zr-onboarding__subtitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-md);
+  color: var(--text-secondary);
+}
+
+.zr-onboarding__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  flex-shrink: 0;
+}
+
+.zr-onboarding__footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.zr-onboarding__text-btn {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  cursor: pointer;
+  transition: color var(--motion-hover-duration-ms) var(--motion-hover-ease);
+}
+
+.zr-onboarding__text-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.zr-onboarding__text-btn:focus-visible {
+  outline: var(--kripton-focus-width) solid var(--kripton-focus-ring);
+  outline-offset: var(--kripton-focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+.zr-onboarding__text-btn:disabled {
+  opacity: var(--kripton-disabled);
+  cursor: not-allowed;
+}
+
+.zr-onboarding__back-btn {
+  padding-left: 0;
+  color: var(--text-secondary);
+}
+
+.zr-onboarding__pill-btn {
+  border-radius: var(--radius-full);
+  padding: 0 var(--space-4);
+}
+
+/* ---------- Step 1: Sign-in & Member Card Preview ---------- */
+
+.zr-signin {
+  padding: var(--space-7) 0 var(--space-5) var(--space-8);
+}
+
+.zr-signin__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.zr-signin__copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.zr-signin__title {
+  margin: 0;
+  font-size: calc(var(--font-size-xxl) + 6px);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.zr-signin__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.zr-signin__lines p {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: var(--font-line-lg);
+  color: var(--text-secondary);
+}
+
+.zr-signin__cards {
+  position: relative;
+  width: 204px;
+  height: 360px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.zr-signin__cards::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  background: linear-gradient(180deg, transparent 0%, var(--kripton-dialog-solid) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.zr-member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 240px;
+  height: 310px;
+  padding: var(--space-4);
+  border-radius: var(--kripton-card-radius);
+  border: 1px solid var(--kripton-card-edge);
+  background: var(--kripton-card-paper);
+  color: var(--kripton-card-ink);
+  box-shadow: var(--kripton-card-shadow);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.zr-member-card__sheen {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--kripton-card-ink) 95%, transparent) 0%,
+    color-mix(in srgb, var(--kripton-card-ink) 78%, transparent) 44%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme="light"] .zr-member-card__sheen {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--kripton-card-light) 92%, transparent) 0%,
+    color-mix(in srgb, var(--kripton-card-light) 40%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+.zr-member-card__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.zr-member-card__brand {
+  font-size: var(--kripton-card-size-mark);
+  font-weight: var(--font-weight-semibold);
+  color: var(--kripton-card-light);
+  letter-spacing: -0.02em;
+}
+
+.zr-member-card--peek .zr-member-card__brand {
+  color: var(--kripton-card-muted);
+}
+
+.zr-member-card__num {
+  padding: var(--kripton-space-hair) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--kripton-card-pill);
+  color: var(--kripton-card-light);
+  font-family: var(--kripton-card-mono);
+  font-size: var(--kripton-card-size-number);
+}
+
+.zr-member-card__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.zr-member-card__name {
+  font-size: var(--kripton-card-size-name);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--kripton-card-ink);
+}
+
+.zr-member-card__date {
+  padding: var(--kripton-space-hair) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--kripton-card-pill);
+  color: var(--kripton-card-light);
+  font-family: var(--kripton-card-mono);
+  font-size: var(--kripton-card-size-tag);
+}
+
+.zr-member-card--peek {
+  height: 84px;
+  opacity: 0.72;
+}
+
+[data-theme="light"] .zr-member-card--primary .zr-member-card__brand {
+  color: var(--kripton-card-muted);
+}
+
+[data-theme="light"] .zr-member-card--peek .zr-member-card__num {
+  background: color-mix(in srgb, var(--kripton-card-pill) 45%, transparent);
+}
+
+.zr-signin__footer {
+  padding-right: var(--space-7);
+}
+
+/* ---------- Step 2: Appearance ---------- */
+
+.zr-appearance {
+  gap: var(--space-4);
+}
+
+.zr-appearance__schemes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.zr-scheme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1.5px solid var(--kripton-option-edge);
+  border-radius: var(--radius-lg);
+  background: var(--kripton-option-bg);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-hover-duration-ms) var(--motion-hover-ease),
+    background-color var(--motion-hover-duration-ms) var(--motion-hover-ease),
+    color var(--motion-hover-duration-ms) var(--motion-hover-ease);
+}
+
+.zr-scheme-card:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.zr-scheme-card[data-selected="true"] {
+  border-color: var(--kripton-option-ring);
+  color: var(--text-primary);
+}
+
+.zr-scheme-card:focus-visible {
+  outline: var(--kripton-focus-width) solid var(--kripton-focus-ring);
+  outline-offset: var(--kripton-focus-offset);
+}
+
+.zr-scheme-card__thumb {
+  position: relative;
+  width: 100%;
+  height: 84px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.zr-scheme-card__split {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.zr-scheme-card__half {
+  position: absolute;
+  inset: 0;
+}
+
+.zr-scheme-card__half--left {
+  clip-path: inset(0 50% 0 0);
+}
+
+.zr-scheme-card__half--right {
+  clip-path: inset(0 0 0 50%);
+}
+
+.zr-mini-app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: var(--kripton-window);
+}
+
+.zr-mini-app__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 30%;
+  padding: var(--space-2);
+  background: var(--kripton-sidebar-solid);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.zr-mini-app__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-2);
+}
+
+.zr-mini-app__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.zr-mini-app__bar {
+  display: block;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--border);
+}
+
+.zr-mini-app__bar--strong {
+  height: 7px;
+  background: var(--border-strong);
+}
+
+.zr-mini-app__bar--short {
+  width: 60%;
+}
+
+.zr-mini-app__bar--wide {
+  width: 72%;
+}
+
+.zr-mini-app__bar--mid {
+  width: 48%;
+}
+
+.zr-mini-app__composer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 18px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--kripton-composer-solid);
+}
+
+.zr-mini-app__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.zr-scheme-card__label {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+.zr-appearance__card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--kripton-settings-edge);
+  border-radius: var(--radius-lg);
+  background: var(--kripton-settings-card);
+  overflow: hidden;
+}
+
+.zr-appearance__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+.zr-appearance__row-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+}
+
+.zr-appearance__row-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.zr-appearance__row-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.zr-appearance__divider {
+  height: 1px;
+  background: var(--kripton-settings-rule);
+}
+
+.zr-appearance__swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.zr-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: transform var(--motion-hover-duration-ms) var(--motion-snappy-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zr-swatch:hover {
+    transform: scale(1.08);
+  }
+}
+
+.zr-swatch:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.zr-swatch[data-selected="true"] {
+  box-shadow:
+    0 0 0 2px var(--kripton-dialog-solid),
+    0 0 0 3.5px var(--text-secondary);
+}
+
+.zr-swatch:focus-visible {
+  outline: var(--kripton-focus-width) solid var(--kripton-focus-ring);
+  outline-offset: var(--kripton-focus-offset);
+}
+
+/* ---------- Step 3: Providers ---------- */
+
+.zr-providers {
+  gap: var(--space-4);
+}
+
+.zr-providers__card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--kripton-settings-edge);
+  border-radius: var(--radius-lg);
+  background: var(--kripton-settings-card);
+  overflow-y: auto;
+  max-height: 256px;
+}
+
+.zr-provider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--kripton-settings-rule);
+}
+
+.zr-provider-row:last-child {
+  border-bottom: 0;
+}
+
+.zr-provider-row__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--kripton-inset-bg);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.zr-provider-row__mark {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+}
+
+.zr-provider-row__mark--mask {
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.zr-provider-row__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+}
+
+.zr-provider-row__name-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.zr-provider-row__name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+}
+
+.zr-provider-row__version {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+.zr-provider-row__detail {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zr-provider-row__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* ---------- Step 4: Done ---------- */
+
+.zr-done {
+  gap: var(--space-5);
+}
+
+.zr-done__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 500px;
+  margin: var(--space-2) auto 0;
+}
+
+.zr-done__card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--kripton-settings-edge);
+  border-radius: var(--radius-lg);
+  background: var(--kripton-settings-card);
+}
+
+.zr-done__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--kripton-tone-success-edge);
+  background: var(--kripton-tone-success-wash);
+  color: var(--kripton-tone-success-ink);
+  flex-shrink: 0;
+}
+
+.zr-done__card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kripton-space-hair);
+  min-width: 0;
+}
+
+.zr-done__card-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.zr-done__card-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-onboarding__dot,
+  .zr-onboarding__text-btn,
+  .zr-scheme-card,
+  .zr-swatch {
+    transition-duration: 0ms;
+  }
+
+  .zr-swatch:hover,
+  .zr-swatch:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+:root[data-reduced-motion="true"] .zr-onboarding__dot,
+:root[data-reduced-motion="true"] .zr-onboarding__text-btn,
+:root[data-reduced-motion="true"] .zr-scheme-card,
+:root[data-reduced-motion="true"] .zr-swatch {
+  transition-duration: 0ms;
+}
+
+:root[data-reduced-motion="true"] .zr-swatch:hover,
+:root[data-reduced-motion="true"] .zr-swatch:active:not(:disabled) {
+  transform: none;
+}
