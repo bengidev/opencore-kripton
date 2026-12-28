@@ -1,0 +1,603 @@
+/* Base document reset for the OpenCore Kripton token-driven workspace shell */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--kripton-window);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-md);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.zr-project-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.zr-project-picker__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--font-size-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-hover-duration-ms) var(--motion-hover-ease);
+}
+
+.zr-project-picker__row:hover,
+.zr-project-picker__row[data-selected="true"] {
+  background: var(--kripton-menu-selected);
+  border-color: var(--border);
+}
+
+.zr-project-picker__info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.zr-project-picker__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.zr-project-picker__name {
+  font-weight: var(--font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zr-project-picker__path {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zr-project-picker__empty {
+  padding: var(--space-3) 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .zr-select__list,
+  .zr-popover__panel,
+  .zr-menu,
+  .zr-toast,
+  .zr-titlebar__actions-island,
+  .zr-wallpaper-preview__label {
+    background: var(--kripton-menu-solid);
+    backdrop-filter: none;
+  }
+
+  .zr-modal {
+    background: var(--kripton-dialog-solid);
+  }
+
+  .zr-modal-backdrop {
+    backdrop-filter: none;
+  }
+
+  .zr-composer,
+  .zr-composer-wrap[data-wallpaper="true"] {
+    background: var(--kripton-composer-solid);
+    backdrop-filter: none;
+  }
+
+  .zr-composer-wrap[data-wallpaper="true"] .zr-composer,
+  .zr-composer[data-wallpaper="true"] {
+    background: transparent;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: var(--border-strong);
+    --border-subtle: var(--border-strong);
+    --text-secondary: var(--text-primary);
+    --kripton-focus-width: 2px;
+  }
+}
+
+:root[data-accented="true"] {
+  --border-subtle: var(--kripton-tone-accent-edge);
+  --kripton-selected-flat-bg: var(--kripton-accented-code-wash);
+}
+
+/* ---------- Shared Texture Engine (10 presets, strictly token-driven) ---------- */
+
+.zr-tex-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.zr-texture-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zr-texture-overlay--grain {
+  inset: -16px;
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--text-primary) 16%, transparent) 0.55px, transparent 0.55px),
+    radial-gradient(circle, color-mix(in srgb, var(--kripton-window) 18%, transparent) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  background-position: 0 0, 1.5px 1.5px;
+  mix-blend-mode: overlay;
+  opacity: 0.45;
+  will-change: transform;
+  animation: zr-tex-grain-flicker 0.68s steps(1, end) infinite;
+}
+
+.zr-texture-overlay--dither {
+  inset: -8px;
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--text-primary) 26%, transparent) 0.75px, transparent 0.75px),
+    radial-gradient(circle, color-mix(in srgb, var(--kripton-window) 30%, transparent) 0.75px, transparent 0.75px),
+    radial-gradient(circle, color-mix(in srgb, var(--text-primary) 16%, transparent) 0.65px, transparent 0.65px),
+    radial-gradient(circle, color-mix(in srgb, var(--kripton-window) 20%, transparent) 0.65px, transparent 0.65px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px, 2px 0, 0 2px;
+  mix-blend-mode: overlay;
+  opacity: 0.72;
+  image-rendering: pixelated;
+  will-change: transform, opacity;
+  animation: zr-tex-dither-shimmer 2.2s steps(2, end) infinite;
+}
+
+.zr-texture-overlay--halftone {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 220vmax;
+  height: 220vmax;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--kripton-window) 38%, transparent) 1.25px,
+    transparent 1.45px
+  );
+  background-size: 5px 5px;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  mix-blend-mode: multiply;
+  opacity: 0.56;
+  will-change: transform;
+  animation: zr-tex-halftone-sway 11s ease-in-out infinite alternate;
+}
+
+.zr-texture-overlay--halftone.zr-texture-overlay--thumb {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  background-size: 4px 4px;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--kripton-window) 44%, transparent) 1.05px,
+    transparent 1.25px
+  );
+  transform: translate(-50%, -50%) rotate(-24deg);
+  opacity: 0.62;
+}
+
+.zr-texture-overlay--smoke {
+  inset: -18%;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 30% 65%, color-mix(in srgb, var(--text-primary) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 65% 55% at 70% 55%, color-mix(in srgb, var(--kripton-window) 24%, transparent), transparent 75%);
+  mix-blend-mode: soft-light;
+  opacity: 0.85;
+  will-change: transform;
+  animation: zr-tex-smoke-billow 9s ease-in-out infinite alternate;
+}
+
+.zr-texture-overlay--ribbed-glass {
+  inset: -24px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--text-primary) 26%, transparent) 0px,
+    color-mix(in srgb, var(--text-primary) 2%, transparent) 4px,
+    transparent 11px,
+    color-mix(in srgb, var(--kripton-window) 28%, transparent) 22px,
+    color-mix(in srgb, var(--kripton-window) 42%, transparent) 23px,
+    color-mix(in srgb, var(--text-primary) 30%, transparent) 24px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.78;
+  will-change: transform;
+  animation: zr-tex-ribbed-sweep 6s linear infinite;
+}
+
+.zr-texture-overlay--ribbed-glass.zr-texture-overlay--thumb {
+  inset: -12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--text-primary) 28%, transparent) 0px,
+    color-mix(in srgb, var(--text-primary) 2%, transparent) 2px,
+    transparent 5.5px,
+    color-mix(in srgb, var(--kripton-window) 28%, transparent) 10.5px,
+    color-mix(in srgb, var(--kripton-window) 42%, transparent) 11.5px,
+    color-mix(in srgb, var(--text-primary) 30%, transparent) 12px
+  );
+  animation-name: zr-tex-ribbed-sweep-thumb;
+}
+
+.zr-texture-overlay--silk {
+  inset: -24%;
+  background-image:
+    repeating-linear-gradient(
+      128deg,
+      color-mix(in srgb, var(--text-primary) 22%, transparent) 0px,
+      transparent 16px,
+      color-mix(in srgb, var(--kripton-window) 30%, transparent) 32px,
+      transparent 48px
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+  will-change: transform;
+  animation: zr-tex-silk-sheen 7.5s ease-in-out infinite alternate;
+}
+
+.zr-texture-pixel-mosaic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.zr-texture-overlay--pixel {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--kripton-window) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--kripton-window) 14%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.22;
+  image-rendering: pixelated;
+  will-change: opacity;
+  animation: zr-tex-pixel-breath 3.2s steps(2, end) infinite;
+}
+
+.zr-texture-overlay--pixel.zr-texture-overlay--thumb {
+  background-size: calc(100% / 14) calc(100% / 18);
+  opacity: 0.16;
+}
+
+.zr-texture-overlay--liquid-metal {
+  inset: -30%;
+  background-image:
+    linear-gradient(
+      140deg,
+      transparent 0%,
+      color-mix(in srgb, var(--text-primary) 26%, transparent) 24%,
+      transparent 34%,
+      color-mix(in srgb, var(--kripton-window) 24%, transparent) 52%,
+      color-mix(in srgb, var(--text-primary) 30%, transparent) 68%,
+      transparent 84%
+    );
+  mix-blend-mode: overlay;
+  opacity: 0.65;
+  will-change: transform;
+  animation: zr-tex-chrome-glint 6s ease-in-out infinite alternate;
+}
+
+.zr-texture-overlay--thread {
+  inset: -16px;
+  background-image:
+    repeating-linear-gradient(
+      -30deg,
+      color-mix(in srgb, var(--kripton-window) 34%, transparent) 0px,
+      color-mix(in srgb, var(--kripton-window) 34%, transparent) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      -26deg,
+      color-mix(in srgb, var(--text-primary) 16%, transparent) 0px,
+      color-mix(in srgb, var(--text-primary) 16%, transparent) 1px,
+      transparent 1px,
+      transparent 3.5px
+    );
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+  will-change: transform;
+  animation: zr-tex-thread-shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes zr-tex-grain-flicker {
+  0% { transform: translate3d(0px, 0px, 0); }
+  12.5% { transform: translate3d(-3px, 2px, 0); }
+  25% { transform: translate3d(2px, -3px, 0); }
+  37.5% { transform: translate3d(-2px, -2px, 0); }
+  50% { transform: translate3d(3px, 1px, 0); }
+  62.5% { transform: translate3d(-1px, 3px, 0); }
+  75% { transform: translate3d(2px, 2px, 0); }
+  87.5% { transform: translate3d(-3px, -1px, 0); }
+  100% { transform: translate3d(0px, 0px, 0); }
+}
+
+@keyframes zr-tex-dither-shimmer {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+    opacity: 0.64;
+  }
+  50% {
+    transform: translate3d(2px, 2px, 0);
+    opacity: 0.78;
+  }
+}
+
+@keyframes zr-tex-halftone-sway {
+  0% { transform: translate(calc(-50% - 3px), calc(-50% - 2px)) rotate(-24deg); }
+  100% { transform: translate(calc(-50% + 3px), calc(-50% + 2px)) rotate(-24deg); }
+}
+
+@keyframes zr-tex-smoke-billow {
+  0% { transform: translate3d(-5%, 4%, 0) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(6%, -6%, 0) scale(1.02); }
+}
+
+@keyframes zr-tex-ribbed-sweep {
+  0% { transform: translate3d(0px, 0px, 0); }
+  100% { transform: translate3d(-24px, 0px, 0); }
+}
+
+@keyframes zr-tex-ribbed-sweep-thumb {
+  0% { transform: translate3d(0px, 0px, 0); }
+  100% { transform: translate3d(-12px, 0px, 0); }
+}
+
+@keyframes zr-tex-silk-sheen {
+  0% { transform: translate3d(-6%, -4%, 0); }
+  100% { transform: translate3d(6%, 4%, 0); }
+}
+
+@keyframes zr-tex-pixel-breath {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.26; }
+}
+
+@keyframes zr-tex-chrome-glint {
+  0% { transform: translate3d(-10%, -8%, 0); }
+  100% { transform: translate3d(10%, 8%, 0); }
+}
+
+@keyframes zr-tex-thread-shimmer {
+  0% { transform: translate3d(-4px, -2px, 0); }
+  100% { transform: translate3d(4px, 2px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-texture-overlay {
+    animation: none;
+  }
+
+  .zr-texture-overlay--halftone {
+    transform: translate(-50%, -50%) rotate(-24deg);
+  }
+}
+
+:root[data-reduced-motion="true"] .zr-texture-overlay {
+  animation: none;
+}
+
+:root[data-reduced-motion="true"] .zr-texture-overlay--halftone {
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+
+/* Scoped ambient texture for center chat pane only when wallpaper is off */
+:root[data-texture] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.68;
+}
+
+:root[data-texture="grain"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after,
+:root[data-texture="dither"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--text-primary) 5.5%, transparent) 0.7px, transparent 0.7px),
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 4.5%, transparent) 0.65px, transparent 0.65px),
+    radial-gradient(circle, color-mix(in srgb, var(--text-primary) 3.5%, transparent) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px, 2px 0;
+  image-rendering: pixelated;
+}
+
+:root[data-texture="halftone"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-primary) 6%, transparent) 1px, transparent 1.2px);
+  background-size: 7px 7px;
+}
+
+:root[data-texture="ribbed-glass"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--text-primary) 4%, transparent) 0px,
+    transparent 6px,
+    color-mix(in srgb, var(--kripton-window) 14%, transparent) 23px,
+    color-mix(in srgb, var(--text-primary) 5%, transparent) 24px
+  );
+}
+
+:root[data-texture="silk"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after,
+:root[data-texture="smoke"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  background-image: linear-gradient(
+    132deg,
+    transparent 0%,
+    color-mix(in srgb, var(--text-primary) 4%, transparent) 38%,
+    transparent 56%,
+    color-mix(in srgb, var(--accent) 4%, transparent) 78%,
+    transparent 100%
+  );
+}
+
+:root[data-texture="pixel"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text-primary) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text-primary) 4%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+:root[data-texture="liquid-metal"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  background-image: linear-gradient(
+    145deg,
+    transparent 0%,
+    color-mix(in srgb, var(--text-primary) 6%, transparent) 26%,
+    transparent 40%,
+    color-mix(in srgb, var(--accent) 6%, transparent) 66%,
+    transparent 86%
+  );
+}
+
+:root[data-texture="thread"] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+  background-image: repeating-linear-gradient(
+    -28deg,
+    color-mix(in srgb, var(--text-primary) 4.5%, transparent) 0px,
+    color-mix(in srgb, var(--text-primary) 4.5%, transparent) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+@media (prefers-contrast: more) {
+  :root[data-texture] .zr-shell__main[data-view="chat"]:not([data-wallpaper="true"])::after {
+    opacity: 0.28;
+  }
+}
+
+/* ---------- Settings Overlay Transition Layer ---------- */
+
+.zr-workspace-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    opacity 220ms var(--motion-panel-ease),
+    transform 240ms var(--motion-panel-ease);
+}
+
+.zr-workspace-stage[data-receded="true"] {
+  opacity: 0.72;
+  transform: scale(0.985);
+}
+
+.zr-settings-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--kripton-window);
+  will-change: transform, opacity;
+}
+
+.zr-settings-layer[data-open="false"] {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.975);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 170ms var(--motion-snappy-ease),
+    transform 180ms var(--motion-snappy-ease),
+    visibility 0ms linear 180ms;
+}
+
+.zr-settings-layer[data-open="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 220ms var(--motion-panel-ease),
+    transform 240ms var(--motion-panel-ease),
+    visibility 0ms linear 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-workspace-stage,
+  .zr-workspace-stage[data-receded="true"] {
+    transform: none;
+    transition: opacity 80ms ease;
+  }
+
+  .zr-settings-layer[data-open="false"],
+  .zr-settings-layer[data-open="true"] {
+    transform: none;
+    transition: opacity 80ms ease, visibility 0ms linear 0ms;
+  }
+}
+
+:root[data-reduced-motion="true"] .zr-workspace-stage,
+:root[data-reduced-motion="true"] .zr-workspace-stage[data-receded="true"] {
+  transform: none;
+  transition: opacity 80ms ease;
+}
+
+:root[data-reduced-motion="true"] .zr-settings-layer[data-open="false"],
+:root[data-reduced-motion="true"] .zr-settings-layer[data-open="true"] {
+  transform: none;
+  transition: opacity 80ms ease, visibility 0ms linear 0ms;
+}
