@@ -3037,8 +3037,30 @@
     }
   },
   "onboarding": {
+    "label": "Onboarding",
     "skip_for_now": "Skip for now",
     "not_now": "Not now",
+    "welcome": {
+      "title": "Welcome to OpenCore Kripton",
+      "start": "Get started"
+    },
+    "tour": {
+      "title": "Meet Kripton.",
+      "body": "Kripton keeps your chats, agents, and pull requests in one calm workspace so you can keep work moving.",
+      "chat": "Route messages to the right agent",
+      "pulls": "Review pull requests side by side",
+      "waiting": "Follow updates while work continues",
+      "sessions": "Switch between sessions instantly",
+      "request": "Make the progress bar thinner.",
+      "retry": "Retry five times, not three.",
+      "ready": "Ready for review",
+      "merge": "Merge",
+      "review": "Waiting on you",
+      "working": "Working",
+      "progress": "Progress UI",
+      "upload": "Retry uploads",
+      "docs": "Update docs"
+    },
     "signin": {
       "title": "Welcome\nto OpenCore Kripton",
       "lines": {

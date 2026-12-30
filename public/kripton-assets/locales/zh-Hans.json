@@ -3037,8 +3037,30 @@
     }
   },
   "onboarding": {
+    "label": "新手引导",
     "skip_for_now": "暂时跳过",
     "not_now": "以后再说",
+    "welcome": {
+      "title": "欢迎使用 OpenCore Kripton",
+      "start": "开始使用"
+    },
+    "tour": {
+      "title": "认识 Kripton。",
+      "body": "Kripton 把对话、智能体和拉取请求放在同一个清爽的工作区里，让工作稳步向前。",
+      "chat": "把消息交给合适的智能体",
+      "pulls": "并排审查拉取请求",
+      "waiting": "工作不停，动态随时掌握",
+      "sessions": "随时切换不同会话",
+      "request": "把进度条改细一点。",
+      "retry": "重试五次，不是三次。",
+      "ready": "等待审查",
+      "merge": "合并",
+      "review": "等你处理",
+      "working": "工作中",
+      "progress": "进度界面",
+      "upload": "重试上传",
+      "docs": "更新文档"
+    },
     "signin": {
       "title": "欢迎使用\nOpenCore Kripton",
       "lines": {
