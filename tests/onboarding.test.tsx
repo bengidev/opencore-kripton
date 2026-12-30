@@ -1,11 +1,11 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { BridgeProvider, createLocalBridgeProvider } from "../src/bridge/client";
+import App from "../src/App";
+import { BridgeProvider, createLocalBridgeProvider, type BridgeClient } from "../src/bridge/client";
 import type { BrandMode } from "../src/config/brand";
 import { I18nProvider } from "../src/i18n";
 import { OnboardingModal } from "../src/screens/onboarding/OnboardingModal";
-import type { OnboardingStep } from "../src/screens/onboarding/onboardingSteps";
 import { PullRequestsScreen } from "../src/screens/pulls/PullRequestsScreen";
 import { ACCENT_PRESETS, ThemeProvider } from "../src/theme/ThemeProvider";
 
@@ -39,7 +39,8 @@ function renderWithApp(
     search?: string;
     brandMode?: BrandMode;
     mode?: "system" | "light" | "dark";
-    setup?: (bridge: ReturnType<typeof createLocalBridgeProvider>) => void;
+    reducedMotion?: boolean;
+    setup?: (bridge: BridgeClient) => void;
   },
 ): string {
   const bridge = createLocalBridgeProvider({
@@ -50,7 +51,10 @@ function renderWithApp(
   const brandMode = options?.brandMode ?? "kripton";
 
   return renderToStaticMarkup(
-    <ThemeProvider mode={options?.mode ?? "dark"}>
+    <ThemeProvider
+      mode={options?.mode ?? "dark"}
+      forceReducedMotion={options?.reducedMotion ?? false}
+    >
       <I18nProvider locale="en" brandMode={brandMode}>
         <BridgeProvider client={bridge}>{node}</BridgeProvider>
       </I18nProvider>
@@ -85,86 +89,142 @@ describe("PullRequestsScreen SSR contracts", () => {
   });
 });
 
-describe("OnboardingModal 4-step SSR contracts", () => {
+describe("OnboardingModal SSR contracts", () => {
   it("returns null when closed", () => {
     const html = renderWithApp(<OnboardingModal open={false} onComplete={() => {}} />);
     expect(html).toBe("");
   });
 
-  it("renders step 1 (sign-in) as a centered 680x500 surface with member card preview and actions", () => {
-    const html = renderWithApp(
-      <OnboardingModal open={true} initialStep="sign-in" onComplete={() => {}} />,
-      { brandMode: "kripton" },
-    );
+  it("opens on the welcome step without progress dots or a fixed 680x500 surface", () => {
+    const html = renderWithApp(<OnboardingModal open={true} onComplete={() => {}} />, {
+      brandMode: "kripton",
+    });
 
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-modal="true"');
-    expect(html).toContain("width:680px");
-    expect(html).toContain("height:500px");
-    expect(html).toContain("Welcome");
-    expect(html).toContain("OpenCore Kripton");
-    expect(html).toContain("Pick up any chat on your phone.");
-    expect(html).toContain("Run agents on any of your machines.");
-    expect(html).toContain("I already have an account");
-    expect(html).toContain("Skip for now");
-    expect(html).toContain("Create an account");
-    expect(html).toContain("Graham");
+    expect(html).toContain('aria-label="Onboarding"');
+    expect(html).toContain('data-step="welcome"');
+    expect(html).not.toContain("width:680px");
+    expect(html).not.toContain("height:500px");
     expect(html).not.toContain("zr-onboarding__dots");
+    expect(html).not.toContain("Pick a profile to continue.");
   });
 
-  it("renders step 2 (appearance) with progress dots, 3 theme cards, Frosted/Opaque, and 8 accent swatches", () => {
+  it("renders the static welcome greeting and start CTA under reduced motion", () => {
     const html = renderWithApp(
-      <OnboardingModal open={true} initialStep="appearance" onComplete={() => {}} />,
+      <OnboardingModal open={true} initialStep="welcome" onComplete={() => {}} />,
+      { reducedMotion: true },
     );
 
-    expect(html).toContain("zr-onboarding__dots");
-    expect(html).toContain("Make it yours");
-    expect(html).toContain("System");
-    expect(html).toContain("Light");
-    expect(html).toContain("Dark");
-    expect(html).toContain("Frosted");
-    expect(html).toContain("Opaque");
-    expect(html).toContain("Accent");
-    expect(html).toContain("Back");
-    expect(html).toContain("Continue");
-
-    for (const preset of ACCENT_PRESETS) {
-      expect(html).toContain(`data-accent-id="${preset.id}"`);
-    }
+    expect(html).toContain('data-step="welcome"');
+    expect(html).toContain("Welcome to OpenCore Kripton");
+    expect(html).toContain("Get started");
   });
 
-  it("renders step 3 (providers) with clean agent cards and zero host-error banners", () => {
+  it("opens welcome at the root route with no query arguments", () => {
+    const html = renderToStaticMarkup(<App />);
+
+    expect(html).toContain('aria-label="Onboarding"');
+    expect(html).toContain('data-step="welcome"');
+    expect(html).not.toContain("Pick a profile to continue.");
+  });
+
+  it("renders providers with demo enabled agents, GitHub connect state, and clean error-free cards", () => {
     const html = renderWithApp(
       <OnboardingModal open={true} initialStep="providers" onComplete={() => {}} />,
       { search: "?demo=1" },
     );
 
-    expect(html).toContain("zr-onboarding__dots");
-    expect(html).toContain("Your agents");
+    expect(html).toContain('data-step="providers"');
+    expect(html).toContain("Set up an agent,");
+    expect(html).toContain("one is enough,");
+    expect(html).toContain("and GitHub too.");
     expect(html).toContain("Kripton Local");
     expect(html).toContain("Kripton Cloud");
+    expect(html).toContain("Ready");
+    expect(html).toContain("Add");
+    expect(html).toContain("Connect");
     expect(html).toContain("Back");
     expect(html).toContain("Continue");
-    expect(html).not.toContain("Couldn&#x27;t check");
-    expect(html).not.toContain("agents.load");
+    expect(html).not.toContain("Couldn&#x27;t update. Try again.");
   });
 
-  it("renders step 4 (done) with setup summary and brand-aware Open CTA", () => {
-    const kriptonHtml = renderWithApp(
-      <OnboardingModal open={true} initialStep={"done" as OnboardingStep} onComplete={() => {}} />,
-      { brandMode: "kripton" },
+  it("renders the tour with product intro, captions, and realistic task samples", () => {
+    const html = renderWithApp(
+      <OnboardingModal open={true} initialStep="tour" onComplete={() => {}} />,
     );
 
-    expect(kriptonHtml).toContain("zr-onboarding__dots");
-    expect(kriptonHtml).toContain("You&#x27;re all set");
-    expect(kriptonHtml).toContain("Chats stay on this computer");
-    expect(kriptonHtml).toContain("Open OpenCore Kripton");
-    expect(kriptonHtml).toContain("Back");
+    expect(html).toContain('data-step="tour"');
+    expect(html).toContain("Meet Kripton.");
+    expect(html).toContain(
+      "Kripton keeps your chats, agents, and pull requests in one calm workspace so you can keep work moving.",
+    );
+    expect(html).toContain("Route messages to the right agent");
+    expect(html).toContain("Review pull requests side by side");
+    expect(html).toContain("Follow updates while work continues");
+    expect(html).toContain("Switch between sessions instantly");
+    expect(html).toContain("Make the progress bar thinner.");
+    expect(html).toContain("Retry five times, not three.");
+    expect(html).toContain("Ready for review");
+    expect(html).toContain("Merge");
+    expect(html).toContain("Waiting on you");
+    expect(html).toContain("Working");
+    expect(html).toContain("Progress UI");
+    expect(html).toContain("Retry uploads");
+    expect(html).toContain("Update docs");
+    expect(html).toContain("Back");
+    expect(html).toContain("Continue");
+  });
+
+  it("renders local-only sign-in profiles without OAuth or online account promises", () => {
+    const html = renderWithApp(
+      <OnboardingModal open={true} initialStep="sign-in" onComplete={() => {}} />,
+      { search: "?demo=1" },
+    );
+
+    expect(html).toContain('data-step="sign-in"');
+    expect(html).toContain("OPENCORE KRIPTON");
+    expect(html).toContain("Pick a profile to continue.");
+    expect(html).toContain("Local profile");
+    expect(html).toContain("Email profile");
+    expect(html).toContain("Skip for now");
+    expect(html).toContain("Back");
+    expect(html).not.toContain("Display name");
+    expect(html).not.toContain("Profiles stay on this computer. Nothing is sent online.");
+    expect(html).not.toContain("I already have an account");
+    expect(html).not.toContain("Create an account");
+    expect(html).not.toContain("Finish signing in in your browser.");
+    expect(html).not.toContain("Sign in with GitHub");
+  });
+
+  it("renders done with the signed-in identity and plural enabled agent count", () => {
+    const html = renderWithApp(
+      <OnboardingModal open={true} initialStep="done" onComplete={() => {}} />,
+      { search: "?demo=1" },
+    );
+
+    expect(html).toContain('data-step="done"');
+    expect(html).toContain("OPENCORE KRIPTON");
+    expect(html).toContain("Continue as Ben G?");
+    expect(html).toContain("2 enabled agents");
+    expect(html).toContain("Open Kripton");
+    expect(html).toContain("Change profile");
+    expect(html).toContain("Customize appearance");
+    expect(html).toContain("Chats stay on this computer");
+    expect(html).not.toMatch(/>\s*Back\s*</);
+  });
+
+  it("renders done guest copy without an account and synced copy when signed in with local chats off", () => {
+    const guestHtml = renderWithApp(
+      <OnboardingModal open={true} initialStep="done" onComplete={() => {}} />,
+    );
+    expect(guestHtml).toContain("Ready to start?");
+    expect(guestHtml).not.toContain("Continue as");
+    expect(guestHtml).toContain("Chats stay on this computer");
 
     const syncedHtml = renderWithApp(
       <OnboardingModal open={true} initialStep="done" onComplete={() => {}} />,
       {
-        brandMode: "kripton",
         setup: (bridge) => {
           bridge.setShared("account", {
             state: "signed_in",
@@ -179,7 +239,30 @@ describe("OnboardingModal 4-step SSR contracts", () => {
         },
       },
     );
+    expect(syncedHtml).toContain("Continue as Graham?");
     expect(syncedHtml).toContain("Chats stay in step");
+    expect(syncedHtml).not.toContain("Ready to start?");
+  });
+
+  it("renders the appearance branch from done with controls, Back, and Continue returning to done", () => {
+    const html = renderWithApp(
+      <OnboardingModal open={true} initialStep="appearance" onComplete={() => {}} />,
+    );
+
+    expect(html).toContain('data-step="appearance"');
+    expect(html).toContain("Make it yours");
+    expect(html).toContain("System");
+    expect(html).toContain("Light");
+    expect(html).toContain("Dark");
+    expect(html).toContain("Frosted");
+    expect(html).toContain("Opaque");
+    expect(html).toContain("Accent");
+    expect(html).toContain("Back");
+    expect(html).toContain("Continue");
+
+    for (const preset of ACCENT_PRESETS) {
+      expect(html).toContain(`data-accent-id="${preset.id}"`);
+    }
   });
 
   it("reflects shared appearance mode, window mode, and accent in AppearanceStep", () => {
