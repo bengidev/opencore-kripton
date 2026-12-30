@@ -160,6 +160,13 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
+  scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  .zr-settings-content.zr-scroll--vertical {
+    overflow-y: scroll;
+  }
 }
 
 .zr-settings-content__inner {
