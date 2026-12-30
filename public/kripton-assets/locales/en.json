@@ -3158,13 +3158,16 @@
       "failed_body": "{says} Try again in a moment."
     },
     "providers": {
-      "title_install": "Install an agent",
-      "title": "Your agents",
-      "looking": "Looking for coding agents on this computer…",
-      "unavailable": "OpenCore Kripton runs the coding agents you already use.",
-      "none": "None are on this computer yet. Install one to continue.",
-      "found": "{n, plural, one {Found # agent on this computer. Sign in to any you'd like to use.} other {Found # agents on this computer. Sign in to any you'd like to use.}}",
-      "this_mac": "this computer"
+      "lead": "Set up an agent, ",
+      "aside": "one is enough, ",
+      "tail": "and GitHub too.",
+      "add": "Add",
+      "enabled": "Ready",
+      "disabled": "Disabled",
+      "connected": "Connected",
+      "connect": "Connect",
+      "busy": "Working…",
+      "error": "Couldn't update. Try again."
     },
     "try_again": "Try again"
   },

@@ -3158,13 +3158,16 @@
       "failed_body": "{says}请稍后重试。"
     },
     "providers": {
-      "title_install": "安装智能体",
-      "title": "你的智能体",
-      "looking": "正在此电脑上查找编码智能体…",
-      "unavailable": "OpenCore Kripton 运行你已经使用的编码智能体。",
-      "none": "此电脑上还没有智能体。请安装一个以继续。",
-      "found": "{n, plural, other {在此电脑上找到 # 个智能体。请登录你想使用的智能体。}}",
-      "this_mac": "此电脑"
+      "lead": "设置一个智能体，",
+      "aside": "一个就够，",
+      "tail": "再加上 GitHub。",
+      "add": "添加",
+      "enabled": "就绪",
+      "disabled": "已停用",
+      "connected": "已连接",
+      "connect": "连接",
+      "busy": "处理中…",
+      "error": "无法更新，请重试。"
     },
     "try_again": "重试"
   },

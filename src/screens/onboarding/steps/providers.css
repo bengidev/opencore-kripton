@@ -1,0 +1,259 @@
+/* Providers onboarding step — token-driven tile catalog and GitHub row */
+
+.zr-onboarding__step.zr-providers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  color: var(--ob-fg);
+}
+
+.zr-onboarding__title.zr-providers__title {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  color: var(--ob-fg);
+}
+
+.zr-providers__title-aside {
+  color: var(--ob-muted);
+}
+
+.zr-providers__catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  border: 0;
+  background: var(--ob-bg);
+}
+
+.zr-providers__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1px;
+  background: var(--ob-bg);
+}
+
+/* Shared tile visuals, press, and hover come from .zr-onboarding__tile. */
+.zr-onboarding__tile.zr-providers__tile,
+.zr-onboarding__tile.zr-providers__github {
+  width: 100%;
+  border-radius: 0;
+}
+
+.zr-onboarding__tile.zr-providers__tile:focus-visible,
+.zr-onboarding__tile.zr-providers__github:focus-visible {
+  z-index: 1;
+  outline: var(--kripton-focus-width) solid var(--ob-highlight);
+  outline-offset: calc(-1 * var(--kripton-focus-width));
+}
+
+.zr-onboarding__tile.zr-providers__tile:disabled,
+.zr-onboarding__tile.zr-providers__github:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+.zr-onboarding__tile.zr-providers__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 132px;
+  padding: var(--space-3);
+}
+
+/* Quiet enabled highlight; shared hover/active backgrounds still win on interaction. */
+.zr-providers__tile[data-enabled="true"],
+.zr-providers__github[data-connected="true"] {
+  background: color-mix(in srgb, var(--ob-highlight) 5%, var(--ob-tile));
+}
+
+.zr-providers__tile-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.zr-providers__tile-icon,
+.zr-providers__tile-action,
+.zr-providers__github-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zr-providers__tile-icon {
+  color: var(--ob-highlight);
+}
+
+.zr-providers__tile-action,
+.zr-providers__github-action {
+  width: 16px;
+  height: 16px;
+  color: var(--ob-highlight);
+}
+
+.zr-providers__github-action {
+  margin-left: auto;
+}
+
+/* Restrained per-agent accents from the theme series presets. */
+.zr-providers__tile[data-agent="kripton-local"] .zr-providers__tile-icon {
+  color: color-mix(in srgb, var(--kripton-visual-series-sky) 68%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-agent="kripton-cloud"] .zr-providers__tile-icon {
+  color: color-mix(in srgb, var(--kripton-visual-series-violet) 68%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-agent="kripton-reviewer"] .zr-providers__tile-icon {
+  color: color-mix(in srgb, var(--kripton-visual-series-teal) 68%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-agent="kripton-architect"] .zr-providers__tile-icon {
+  color: color-mix(in srgb, var(--kripton-visual-series-amber) 68%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-agent="kripton-shell"] .zr-providers__tile-icon {
+  color: color-mix(in srgb, var(--kripton-visual-series-lime) 68%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-agent="kripton-docs"] .zr-providers__tile-icon {
+  color: color-mix(in srgb, var(--kripton-visual-series-rose) 68%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-enabled="true"] .zr-providers__tile-action,
+.zr-providers__github[data-connected="true"] .zr-providers__github-action {
+  color: color-mix(in srgb, var(--kripton-tone-success-ink) 76%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-enabled="false"] .zr-providers__tile-icon,
+.zr-providers__tile[data-enabled="false"] .zr-providers__tile-action {
+  color: color-mix(in srgb, var(--ob-fg) 58%, var(--ob-tile));
+}
+
+.zr-providers__tile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zr-providers__tile-name,
+.zr-providers__github-name {
+  color: var(--ob-fg);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-sm);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.zr-providers__tile-status,
+.zr-providers__github-status {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-xs);
+  color: var(--ob-muted);
+  overflow-wrap: anywhere;
+}
+
+.zr-providers__tile[data-enabled="true"] .zr-providers__tile-status,
+.zr-providers__github[data-connected="true"] .zr-providers__github-status {
+  color: color-mix(in srgb, var(--kripton-tone-success-ink) 76%, var(--ob-fg));
+}
+
+.zr-providers__tile[data-enabled="false"] .zr-providers__tile-status {
+  color: color-mix(in srgb, var(--ob-fg) 62%, var(--ob-tile));
+}
+
+.zr-providers__tile[data-state="pending"] .zr-providers__tile-status,
+.zr-providers__github[data-state="pending"] .zr-providers__github-status {
+  color: color-mix(in srgb, var(--ob-fg) 62%, var(--ob-tile));
+}
+
+.zr-providers__tile[data-state="error"] .zr-providers__tile-status,
+.zr-providers__github[data-state="error"] .zr-providers__github-status {
+  color: color-mix(in srgb, var(--kripton-tone-danger-ink) 74%, var(--ob-fg));
+}
+
+.zr-onboarding__tile.zr-providers__github {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  min-height: 50px;
+  padding: var(--space-2) var(--space-4);
+}
+
+.zr-providers__github-mark {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--ob-highlight) 58%, var(--ob-fg));
+  background-color: currentColor;
+  -webkit-mask: url("/kripton-assets/icons/github-mark.svg") center / contain no-repeat;
+  mask: url("/kripton-assets/icons/github-mark.svg") center / contain no-repeat;
+}
+
+.zr-providers__github-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zr-providers__spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 1.5px solid color-mix(in srgb, var(--ob-highlight) 34%, transparent);
+  border-top-color: var(--ob-highlight);
+  border-radius: var(--radius-full);
+  animation: zr-providers-spin 700ms linear infinite;
+}
+
+@keyframes zr-providers-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zr-providers > .zr-onboarding__footer {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .zr-providers__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 340px) {
+  .zr-providers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-providers__spinner {
+    animation: none;
+  }
+}
+
+:root[data-reduced-motion="true"] .zr-providers__spinner {
+  animation: none;
+}
