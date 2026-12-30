@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Button, Icon, Input, ScrollArea, cx } from "../../ds";
 import { useI18n } from "../../i18n";
+import { useTheme } from "../../theme/ThemeProvider";
 import {
   SETTINGS_GROUPS,
   SETTINGS_SECTIONS,
@@ -17,16 +18,27 @@ export interface SettingsShellProps {
   onClose: () => void;
 }
 
+type SectionView = {
+  section: SettingsSectionDef;
+  direction?: "up" | "down";
+};
+
 export function SettingsShell({
   initialSection = "general",
   onClose,
 }: SettingsShellProps): React.JSX.Element {
   const { brandMode, t } = useI18n();
-  const [activeId, setActiveId] = useState<string>(() => getSettingsSection(initialSection).id);
+  const { reducedMotion } = useTheme();
+  const pointerClick = useRef(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [{ section: activeSection, direction }, setView] = useState<SectionView>(() => ({
+    section: getSettingsSection(initialSection),
+  }));
   const [query, setQuery] = useState<string>("");
 
   useEffect(() => {
-    setActiveId(getSettingsSection(initialSection).id);
+    const section = getSettingsSection(initialSection);
+    setView((current) => (current.section === section ? current : { section }));
   }, [initialSection]);
 
   const filteredSections = useMemo(
@@ -47,26 +59,43 @@ export function SettingsShell({
     })).filter((group) => group.sections.length > 0);
   }, [filteredSections]);
 
-  const activeSection = useMemo(() => getSettingsSection(activeId), [activeId]);
+  useLayoutEffect(() => {
+    if (contentRef.current) contentRef.current.scrollTop = 0;
+  }, [activeSection.id]);
+
   const ActiveComponent = activeSection.Component;
 
   const navValue = useMemo(
     () => ({
       activeSection: activeSection.id,
       navigateToSection: (nextId: string) => {
-        setActiveId(getSettingsSection(nextId).id);
+        const section = getSettingsSection(nextId);
+        if (section === activeSection) return;
+        if (!pointerClick.current || reducedMotion) {
+          setView({ section });
+          return;
+        }
+        // Use the full rail order even when search hides the previous section.
+        const down = SETTINGS_SECTIONS.indexOf(section) > SETTINGS_SECTIONS.indexOf(activeSection);
+        setView({ section, direction: down ? "down" : "up" });
       },
       onClose,
       brandMode,
     }),
-    [activeSection.id, brandMode, onClose],
+    [activeSection, brandMode, onClose, reducedMotion],
   );
 
   const trimmedQuery = query.trim();
 
   return (
     <SettingsNavContext.Provider value={navValue}>
-      <div className="zr-settings-shell" data-section={activeSection.id}>
+      <div
+        className="zr-settings-shell"
+        data-section={activeSection.id}
+        onClickCapture={(event) => {
+          pointerClick.current = event.detail > 0;
+        }}
+      >
         <aside className="zr-settings-nav" aria-label={t("settings.shell.heading")}>
           <div className="zr-settings-nav__top">
             <Button
@@ -135,7 +164,7 @@ export function SettingsShell({
                             "zr-settings-nav__item",
                             isActive && "zr-settings-nav__item--active",
                           )}
-                          onClick={() => setActiveId(section.id)}
+                          onClick={() => navValue.navigateToSection(section.id)}
                         >
                           <Icon name={section.icon} size={15} className="zr-settings-nav__item-icon" />
                           <span className="zr-settings-nav__item-label">{label}</span>
@@ -149,8 +178,8 @@ export function SettingsShell({
           </ScrollArea>
         </aside>
 
-        <ScrollArea className="zr-settings-content">
-          <div className="zr-settings-content__inner">
+        <ScrollArea ref={contentRef} className="zr-settings-content">
+          <div key={activeSection.id} className="zr-settings-content__inner" data-direction={direction}>
             <ActiveComponent />
           </div>
         </ScrollArea>
