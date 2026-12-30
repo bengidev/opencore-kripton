@@ -304,11 +304,12 @@ export function createLocalBridgeProvider(options?: LocalBridgeOptions): BridgeC
   const demoMode = query.get("demo") === "1";
   const onboardingMode = query.get("onboarding") === "1";
 
+  const persisted = demoMode ? null : loadPersistedState(storage);
   const state: BridgeState = demoMode
     ? createSeedBridgeState()
-    : (loadPersistedState(storage) ?? createEmptyBridgeState());
+    : (persisted ?? createEmptyBridgeState());
 
-  if (onboardingMode) {
+  if ((!demoMode && !persisted) || onboardingMode) {
     state.shared["window.onboarding"] = "onboarding";
   }
 

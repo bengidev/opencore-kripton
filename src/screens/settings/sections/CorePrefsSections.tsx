@@ -688,11 +688,10 @@ export function AboutSection(): React.JSX.Element {
   };
 
   const handleResetOnboarding = () => {
-    bridge.setShared("window.onboarding", "onboarding");
     bridge.invoke("app.onboard");
     setNotice({
       tone: "success",
-      text: "Onboarding has been reset. It will open next time onboarding is checked or on reload.",
+      text: "Onboarding has been reset. It opens now and will open again after reload until completed.",
     });
   };
 
@@ -804,7 +803,7 @@ export function AboutSection(): React.JSX.Element {
         <SettingsRow
           id="about_reset_onboarding"
           label="Reset onboarding"
-          description="Show the 4-step welcome flow again."
+          description="Replay the onboarding flow from the beginning."
           control={
             <Button variant="secondary" size="sm" onClick={handleResetOnboarding}>
               Reset onboarding

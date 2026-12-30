@@ -45,7 +45,7 @@ test("local bridge persists state round-trip under ok.kripton.bridge.v1", async 
 
   assert.deepEqual(bridgeA.getShared("sessions"), []);
   assert.equal(bridgeA.getShared("account").state, "signed_out");
-  assert.equal(bridgeA.getShared("window.onboarding"), "done");
+  assert.equal(bridgeA.getShared("window.onboarding"), "onboarding");
 
   const created = await bridgeA.call("sessions.create", { title: "Bridge Roundtrip" });
   assert.ok(created?.id);
@@ -63,6 +63,93 @@ test("local bridge persists state round-trip under ok.kripton.bridge.v1", async 
   assert.equal(sessionsB[0].title, "Bridge Roundtrip");
   assert.equal(bridgeB.getShared("kripton.appearance.dark"), false);
   assert.equal(bridgeB.getShared("sidebar.filter"), "active");
+  assert.equal(bridgeB.getShared("window.onboarding"), "onboarding");
+});
+
+test("fresh launch starts onboarding, incomplete reload stays onboarding, completion persists done", async () => {
+  const { createLocalBridgeProvider } = await import("../src/bridge/localProvider.ts");
+
+  const storage = createMemoryStorage();
+  const firstLaunch = createLocalBridgeProvider({ storage, search: "" });
+  assert.equal(firstLaunch.getShared("window.onboarding"), "onboarding");
+
+  await firstLaunch.call("sessions.create", { title: "Incomplete Onboarding" });
+  const reloadedIncomplete = createLocalBridgeProvider({ storage, search: "" });
+  assert.equal(reloadedIncomplete.getShared("window.onboarding"), "onboarding");
+
+  reloadedIncomplete.setShared("window.onboarding", "done");
+  const reloadedComplete = createLocalBridgeProvider({ storage, search: "" });
+  assert.equal(reloadedComplete.getShared("window.onboarding"), "done");
+});
+
+test("account.onboarded and app.open_main persist onboarding completion", async () => {
+  const { createLocalBridgeProvider } = await import("../src/bridge/localProvider.ts");
+
+  const onboardedStorage = createMemoryStorage();
+  const onboardedBridge = createLocalBridgeProvider({ storage: onboardedStorage, search: "" });
+  assert.equal(onboardedBridge.getShared("window.onboarding"), "onboarding");
+  await onboardedBridge.call("account.onboarded");
+  assert.equal(onboardedBridge.getShared("window.onboarding"), "done");
+  assert.equal(
+    createLocalBridgeProvider({ storage: onboardedStorage, search: "" }).getShared("window.onboarding"),
+    "done",
+  );
+
+  const openMainStorage = createMemoryStorage();
+  const openMainBridge = createLocalBridgeProvider({ storage: openMainStorage, search: "" });
+  await openMainBridge.call("app.open_main");
+  assert.equal(openMainBridge.getShared("window.onboarding"), "done");
+  assert.equal(
+    createLocalBridgeProvider({ storage: openMainStorage, search: "" }).getShared("window.onboarding"),
+    "done",
+  );
+});
+
+test("fresh launch with no storage still starts onboarding", async () => {
+  const { createLocalBridgeProvider } = await import("../src/bridge/localProvider.ts");
+
+  for (const storage of [undefined, createMemoryStorage()]) {
+    const bridge = createLocalBridgeProvider({ storage, search: "" });
+    assert.equal(bridge.getShared("window.onboarding"), "onboarding");
+  }
+});
+
+test("?onboarding=1 forces the flow over saved done state and clears on completion", async () => {
+  const { createLocalBridgeProvider } = await import("../src/bridge/localProvider.ts");
+
+  const storage = createMemoryStorage();
+  const completed = createLocalBridgeProvider({ storage, search: "" });
+  await completed.call("account.onboarded");
+  assert.equal(completed.getShared("window.onboarding"), "done");
+
+  const forced = createLocalBridgeProvider({
+    storage,
+    search: "?onboarding=1&step=providers&theme=dark",
+  });
+  assert.equal(forced.getShared("window.onboarding"), "onboarding");
+
+  await forced.call("account.onboarded");
+  const reloadedAfterCleanUrl = createLocalBridgeProvider({
+    storage,
+    search: "?theme=dark",
+  });
+  assert.equal(reloadedAfterCleanUrl.getShared("window.onboarding"), "done");
+});
+
+test("app.onboard reopens onboarding from a completed workspace", async () => {
+  const { createLocalBridgeProvider } = await import("../src/bridge/localProvider.ts");
+
+  const storage = createMemoryStorage();
+  const bridge = createLocalBridgeProvider({ storage, search: "" });
+  await bridge.call("account.onboarded");
+  assert.equal(bridge.getShared("window.onboarding"), "done");
+
+  await bridge.call("app.onboard");
+  assert.equal(bridge.getShared("window.onboarding"), "onboarding");
+  assert.equal(
+    createLocalBridgeProvider({ storage, search: "" }).getShared("window.onboarding"),
+    "onboarding",
+  );
 });
 
 test("corrupt localStorage JSON recovers cleanly to fresh empty state", async () => {
@@ -83,6 +170,7 @@ test("?demo=1 loads seedData and ?onboarding=1 sets window.onboarding", async ()
     storage: createMemoryStorage(),
     search: "?demo=1",
   });
+  assert.equal(demoBridge.getShared("window.onboarding"), "done");
   const demoSessions = demoBridge.getShared("sessions");
   assert.ok(Array.isArray(demoSessions) && demoSessions.length > 0, "demo mode should load sessions");
   const demoFiles = await demoBridge.call("files.list", {});
@@ -96,6 +184,17 @@ test("?demo=1 loads seedData and ?onboarding=1 sets window.onboarding", async ()
   });
   assert.equal(onboardingBridge.getShared("window.onboarding"), "onboarding");
   assert.deepEqual(onboardingBridge.getShared("sessions"), []);
+
+  const demoOnboardingBridge = createLocalBridgeProvider({
+    storage: createMemoryStorage(),
+    search: "?demo=1&onboarding=1",
+  });
+  assert.equal(demoOnboardingBridge.getShared("window.onboarding"), "onboarding");
+  const demoOnboardingSessions = demoOnboardingBridge.getShared("sessions");
+  assert.ok(
+    Array.isArray(demoOnboardingSessions) && demoOnboardingSessions.length > 0,
+    "forced onboarding must preserve the demo workspace",
+  );
 });
 
 test("subscribe receives streamed tokens from chat.send and stops after unsubscribe", async () => {
