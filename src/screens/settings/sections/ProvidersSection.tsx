@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { mergeAcpCatalog } from "../../../bridge/agentCatalog";
 import { useBridge, useShared } from "../../../bridge/client";
 import type { AcpRegistryEntry, ProviderRecord } from "../../../bridge/types";
 import {
@@ -54,51 +55,6 @@ const UPDATE_POLICY_OPTIONS = [
   { value: "manual", label: "Manual" },
 ];
 
-const CURATED_ACP_REGISTRY: ReadonlyArray<AcpRegistryEntry> = [
-  {
-    id: "kripton-local",
-    name: "Kripton Local",
-    description: "Fast on-device coding agent for edits, tests, and workspace navigation.",
-    command: "kripton",
-    icon: "bot",
-  },
-  {
-    id: "kripton-cloud",
-    name: "Kripton Cloud",
-    description: "High-reasoning coding agent for architecture and multi-file refactors.",
-    command: "kripton-cloud",
-    icon: "cloud",
-  },
-  {
-    id: "kripton-reviewer",
-    name: "Kripton Reviewer",
-    description: "Focused code-review agent for diffs, security checks, and regressions.",
-    command: "kripton-review",
-    icon: "shield-check",
-  },
-  {
-    id: "kripton-architect",
-    name: "Kripton Architect",
-    description: "Structured planning agent for design specs and task decomposition.",
-    command: "kripton-plan",
-    icon: "command",
-  },
-  {
-    id: "kripton-shell",
-    name: "Kripton Shell",
-    description: "Terminal automation agent for build pipelines and diagnostics.",
-    command: "kripton-shell",
-    icon: "terminal",
-  },
-  {
-    id: "kripton-docs",
-    name: "Kripton Docs",
-    description: "Documentation agent for API references, guides, and changelogs.",
-    command: "kripton-docs",
-    icon: "document",
-  },
-];
-
 function ProviderMark({ agent }: { agent: Pick<ProviderRecord, "id" | "icon" | "name"> }): React.JSX.Element {
   const iconName = agent.icon && !agent.icon.endsWith("-mark") ? agent.icon : "bot";
   return (
@@ -139,12 +95,7 @@ export function ProvidersSection(): React.JSX.Element {
   const installedIds = useMemo(() => new Set(agents.map((a) => a.id)), [agents]);
 
   const combinedRegistry = useMemo(() => {
-    const merged = [...CURATED_ACP_REGISTRY];
-    for (const custom of customRegistry) {
-      if (!merged.some((item) => item.id === custom.id)) {
-        merged.push(custom);
-      }
-    }
+    const merged = mergeAcpCatalog(customRegistry, agents);
     const q = registryFilter.trim().toLowerCase();
     if (!q) return merged;
     return merged.filter(
@@ -153,7 +104,7 @@ export function ProvidersSection(): React.JSX.Element {
         entry.description.toLowerCase().includes(q) ||
         entry.command.toLowerCase().includes(q),
     );
-  }, [customRegistry, registryFilter]);
+  }, [agents, customRegistry, registryFilter]);
 
   const handleInstallFromRegistry = (entry: AcpRegistryEntry) => {
     bridge.invoke("acp_registry.add", {
