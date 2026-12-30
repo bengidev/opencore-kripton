@@ -3062,17 +3062,17 @@
       "docs": "Update docs"
     },
     "signin": {
-      "title": "Welcome\nto OpenCore Kripton",
-      "lines": {
-        "phone": "Pick up any chat on your phone.",
-        "machines": "Run agents on any of your machines.",
-        "cloud": "Hand a chat to OpenCore Kripton Cloud and walk away."
-      },
-      "waiting": "Finish signing in in your browser.",
-      "failed": "Couldn't sign in. Nothing was changed.",
-      "have_account": "I already have an account",
-      "waiting_browser": "Waiting for the browser",
-      "create": "Create an account"
+      "kicker": "OPENCORE KRIPTON",
+      "title": "Pick a profile to continue.",
+      "local": "Local profile",
+      "email": "Email profile",
+      "notice": "Profiles stay on this computer. Nothing is sent online.",
+      "name": "Display name",
+      "name_placeholder": "Your name",
+      "email_label": "Email",
+      "name_error": "Enter your display name.",
+      "email_error": "Enter a valid email address.",
+      "failed": "Couldn't save your profile on this computer."
     },
     "appearance": {
       "sign_out": "Sign out",
@@ -3080,6 +3080,12 @@
       "body": "Pick a look. You can change it any time in Settings."
     },
     "done": {
+      "kicker": "OPENCORE KRIPTON",
+      "as": "Continue as {name}?",
+      "guest": "Ready to start?",
+      "change": "Change profile",
+      "appearance": "Customize appearance",
+      "agents": "{n, plural, one {# enabled agent} other {# enabled agents}}",
       "owner": "Owner",
       "member": "Member",
       "who": {
@@ -3097,7 +3103,7 @@
         "description": "Sign in any time to sync them to your other devices."
       },
       "open_org": "Open {org}",
-      "open_kripton": "Open OpenCore Kripton",
+      "open_kripton": "Open Kripton",
       "title_org": "{org} is ready",
       "title": "You're all set",
       "body": "Here's what was set up.",

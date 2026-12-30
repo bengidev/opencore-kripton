@@ -3062,17 +3062,17 @@
       "docs": "更新文档"
     },
     "signin": {
-      "title": "欢迎使用\nOpenCore Kripton",
-      "lines": {
-        "phone": "在手机上接着聊。",
-        "machines": "在你的任意设备上运行智能体。",
-        "cloud": "将对话交给 OpenCore Kripton Cloud，放心去忙别的。"
-      },
-      "waiting": "请在浏览器中完成登录。",
-      "failed": "无法登录。未进行任何更改。",
-      "have_account": "我已有账户",
-      "waiting_browser": "等待浏览器",
-      "create": "创建账户"
+      "kicker": "OPENCORE KRIPTON",
+      "title": "选择档案以继续。",
+      "local": "本地档案",
+      "email": "邮箱档案",
+      "notice": "档案只保存在这台电脑上，不会联网验证身份。",
+      "name": "显示名称",
+      "name_placeholder": "你的名字",
+      "email_label": "邮箱",
+      "name_error": "请输入显示名称。",
+      "email_error": "请输入有效的邮箱地址。",
+      "failed": "无法在电脑上保存档案。"
     },
     "appearance": {
       "sign_out": "退出登录",
@@ -3080,6 +3080,12 @@
       "body": "选择一种外观。你可以随时在设置中更改。"
     },
     "done": {
+      "kicker": "OPENCORE KRIPTON",
+      "as": "以 {name} 身份继续？",
+      "guest": "准备好开始了吗？",
+      "change": "更换档案",
+      "appearance": "自定义外观",
+      "agents": "{n, plural, other {# 个已启用的智能体}}",
       "owner": "所有者",
       "member": "成员",
       "who": {
@@ -3097,7 +3103,7 @@
         "description": "随时登录，将对话同步到其他设备。"
       },
       "open_org": "打开{org}",
-      "open_kripton": "打开 OpenCore Kripton",
+      "open_kripton": "打开 Kripton",
       "title_org": "{org}已准备就绪",
       "title": "一切就绪",
       "body": "以下是已完成的设置。",

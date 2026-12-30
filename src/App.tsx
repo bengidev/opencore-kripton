@@ -56,7 +56,6 @@ interface UrlPreviewFlags {
   diffMode?: "inline" | "split";
   pr?: string;
   appshots: boolean;
-  onboarding: boolean;
   step: OnboardingStep;
   brand: BrandMode;
   locale?: LocaleCode;
@@ -114,8 +113,7 @@ function parseUrlPreviewFlags(): UrlPreviewFlags {
     return {
       expanded: false,
       appshots: false,
-      onboarding: false,
-      step: "sign-in",
+      step: "welcome",
       brand: DEFAULT_BRAND_MODE,
       dataWorst: false,
     };
@@ -182,13 +180,11 @@ function parseUrlPreviewFlags(): UrlPreviewFlags {
 
   const appshots = params.get("appshots") === "1";
 
-  const onboarding = params.get("onboarding") === "1";
-
   const rawStep = params.get("step");
   const step: OnboardingStep =
     rawStep && (ONBOARDING_STEPS as readonly string[]).includes(rawStep)
       ? (rawStep as OnboardingStep)
-      : "sign-in";
+      : "welcome";
 
   const brand: BrandMode = DEFAULT_BRAND_MODE;
 
@@ -222,7 +218,6 @@ function parseUrlPreviewFlags(): UrlPreviewFlags {
     diffMode,
     pr,
     appshots,
-    onboarding,
     step,
     brand,
     locale,
@@ -404,9 +399,8 @@ function WorkspaceRoot({ flags }: { flags: UrlPreviewFlags }): React.JSX.Element
     setSettingsMounted(false);
     return undefined;
   }, [settingsOpen]);
-  const [onboardingOpen, setOnboardingOpen] = useState<boolean>(
-    flags.onboarding || sharedOnboarding === "onboarding",
-  );
+  const onboardingActive = sharedOnboarding === "onboarding";
+  const onboardingInitialStepRef = useRef<OnboardingStep>(flags.step);
   const [appshotsOpen, setAppshotsOpen] = useState<boolean>(flags.appshots);
   const [projectPickerOpen, setProjectPickerOpen] = useState<boolean>(false);
   const [rightOpen, setRightOpen] = useState<boolean>(Boolean(flags.panel || flags.expanded));
@@ -445,12 +439,6 @@ function WorkspaceRoot({ flags }: { flags: UrlPreviewFlags }): React.JSX.Element
       setSelectedPrId(String(activeSession.prNumber));
     }
   }, [activeSessionId, sessions]);
-
-  useEffect(() => {
-    if (sharedOnboarding === "onboarding") {
-      setOnboardingOpen(true);
-    }
-  }, [sharedOnboarding]);
 
   useEffect(() => {
     if (!flags.dataWorst) return;
@@ -610,8 +598,20 @@ function WorkspaceRoot({ flags }: { flags: UrlPreviewFlags }): React.JSX.Element
   }, []);
 
   const handleOnboardingComplete = useCallback(() => {
-    setOnboardingOpen(false);
+    onboardingInitialStepRef.current = "welcome";
     bridge.setShared("window.onboarding", "done");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("onboarding") || url.searchParams.has("step")) {
+        url.searchParams.delete("onboarding");
+        url.searchParams.delete("step");
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${url.pathname}${url.search}${url.hash}`,
+        );
+      }
+    }
   }, [bridge]);
 
   const handleApplyCustomCssVars = useCallback(
@@ -620,6 +620,29 @@ function WorkspaceRoot({ flags }: { flags: UrlPreviewFlags }): React.JSX.Element
     },
     [],
   );
+
+  if (onboardingActive) {
+    return (
+      <ThemeProvider
+        mode={activeMode}
+        windowMode={activeWindow}
+        accent={activeAccent}
+        customCssVars={activeCustomCssVars}
+        forceReducedMotion={sharedAppearance?.reduce_motion === true}
+        accented={sharedAppearance?.accented === true}
+        dither={activeDither}
+        texture={activeTexture}
+      >
+        <I18nProvider locale={activeLocale} brandMode={flags.brand}>
+          <OnboardingModal
+            open
+            initialStep={onboardingInitialStepRef.current}
+            onComplete={handleOnboardingComplete}
+          />
+        </I18nProvider>
+      </ThemeProvider>
+    );
+  }
 
   const showWallpaperNode =
     (activeView === "chat" || (settingsMounted && underlayView === "chat")) && wallpaperAllowed;
@@ -743,13 +766,6 @@ function WorkspaceRoot({ flags }: { flags: UrlPreviewFlags }): React.JSX.Element
         >
           {mainContent}
         </AppShell>
-
-        <OnboardingModal
-          open={onboardingOpen}
-          initialStep={flags.step}
-          standalone={flags.onboarding}
-          onComplete={handleOnboardingComplete}
-        />
 
         <AppshotsModal
           open={appshotsOpen}
