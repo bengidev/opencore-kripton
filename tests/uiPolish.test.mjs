@@ -53,6 +53,14 @@ test("all component CSS files contain zero raw hex colors, zero undefined tokens
     "utf8",
   );
   const definedTokens = new Set(tokensCss.match(/--[a-zA-Z0-9-]+/g) ?? []);
+  const onboardingCssPath = path.join(rootDir, "src/screens/onboarding/onboarding.css");
+  const onboardingStepsPrefix = `${path.join(rootDir, "src/screens/onboarding", "steps")}${path.sep}`;
+  const onboardingShellCss = fs
+    .readFileSync(onboardingCssPath, "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
+  const sharedOnboardingDefs = new Set(
+    [...onboardingShellCss.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]),
+  );
 
   const cssFiles = walkCss(path.join(rootDir, "src")).filter(
     (file) => !file.includes(path.join("theme", "generated")),
@@ -75,7 +83,17 @@ test("all component CSS files contain zero raw hex colors, zero undefined tokens
       [...stripped.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]),
     );
     const refs = [...stripped.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)/g)].map((m) => m[1]);
-    const missing = [...new Set(refs.filter((name) => !definedTokens.has(name) && !localDefs.has(name)))];
+    const isOnboardingStepCss = file.startsWith(onboardingStepsPrefix);
+    const missing = [
+      ...new Set(
+        refs.filter(
+          (name) =>
+            !definedTokens.has(name) &&
+            !localDefs.has(name) &&
+            !(isOnboardingStepCss && sharedOnboardingDefs.has(name)),
+        ),
+      ),
+    ];
     assert.deepEqual(missing, [], `Undefined CSS variables in ${rel}: ${missing.join(", ")}`);
 
     // Zero `transition: all`

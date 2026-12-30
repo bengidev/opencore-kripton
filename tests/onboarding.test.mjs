@@ -7,30 +7,73 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
-test("nextOnboardingStep and prevOnboardingStep transition across the 4 steps", async () => {
-  const {
-    ONBOARDING_STEPS,
-    nextOnboardingStep,
-    prevOnboardingStep,
-    getProgressIndicatorIndex,
-  } = await import("../src/screens/onboarding/onboardingSteps.ts");
+const enDict = JSON.parse(
+  fs.readFileSync(path.join(rootDir, "public/kripton-assets/locales/en.json"), "utf8"),
+);
+const zhDict = JSON.parse(
+  fs.readFileSync(path.join(rootDir, "public/kripton-assets/locales/zh-Hans.json"), "utf8"),
+);
 
-  assert.deepEqual(ONBOARDING_STEPS, ["sign-in", "appearance", "providers", "done"]);
+function collectCssFiles(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...collectCssFiles(fullPath));
+    } else if (entry.name.endsWith(".css")) {
+      out.push(fullPath);
+    }
+  }
+  return out;
+}
 
-  assert.equal(nextOnboardingStep("sign-in"), "appearance");
-  assert.equal(nextOnboardingStep("appearance"), "providers");
-  assert.equal(nextOnboardingStep("providers"), "done");
+test("onboarding navigation walks welcome to done and back, with appearance as a side branch", async () => {
+  const { ONBOARDING_STEPS, nextOnboardingStep, prevOnboardingStep } =
+    await import("../src/screens/onboarding/onboardingSteps.ts");
+
+  assert.deepEqual(ONBOARDING_STEPS, [
+    "welcome",
+    "providers",
+    "tour",
+    "sign-in",
+    "done",
+    "appearance",
+  ]);
+
+  assert.equal(nextOnboardingStep("welcome"), "providers");
+  assert.equal(nextOnboardingStep("providers"), "tour");
+  assert.equal(nextOnboardingStep("tour"), "sign-in");
+  assert.equal(nextOnboardingStep("sign-in"), "done");
   assert.equal(nextOnboardingStep("done"), "complete");
+  assert.equal(nextOnboardingStep("appearance"), "done");
 
-  assert.equal(prevOnboardingStep("sign-in"), "sign-in");
-  assert.equal(prevOnboardingStep("appearance"), "sign-in");
-  assert.equal(prevOnboardingStep("providers"), "appearance");
-  assert.equal(prevOnboardingStep("done"), "providers");
+  assert.equal(prevOnboardingStep("welcome"), "welcome");
+  assert.equal(prevOnboardingStep("providers"), "welcome");
+  assert.equal(prevOnboardingStep("tour"), "providers");
+  assert.equal(prevOnboardingStep("sign-in"), "tour");
+  assert.equal(prevOnboardingStep("done"), "sign-in");
+  assert.equal(prevOnboardingStep("appearance"), "done");
+});
 
-  assert.equal(getProgressIndicatorIndex("sign-in"), null);
-  assert.equal(getProgressIndicatorIndex("appearance"), 0);
-  assert.equal(getProgressIndicatorIndex("providers"), 1);
-  assert.equal(getProgressIndicatorIndex("done"), 2);
+test("onboarding done copy interpolates names and plural enabled agents in en and zh-Hans", async () => {
+  const { createTranslator } = await import("../src/i18n/core.ts");
+  const dicts = { en: enDict, "zh-Hans": zhDict };
+  const tEn = createTranslator("en", dicts, "kripton");
+  const tZh = createTranslator("zh-Hans", dicts, "kripton");
+
+  assert.equal(tEn("onboarding.done.as", { name: "Graham" }), "Continue as Graham?");
+  assert.equal(tEn("onboarding.done.agents", { n: 1 }), "1 enabled agent");
+  assert.equal(tEn("onboarding.done.agents", { n: 4 }), "4 enabled agents");
+
+  const zhContinue = tZh("onboarding.done.as", { name: "Graham" });
+  assert.notEqual(zhContinue, "onboarding.done.as");
+  assert.notEqual(zhContinue, tEn("onboarding.done.as", { name: "Graham" }));
+  assert.match(zhContinue, /Graham/);
+  assert.doesNotMatch(zhContinue, /\{name\}/);
+
+  const zhAgents = tZh("onboarding.done.agents", { n: 4 });
+  assert.notEqual(zhAgents, "onboarding.done.agents");
+  assert.match(zhAgents, /4/);
 });
 
 test("filterPullRequests filters by active project and tab role", async () => {
@@ -105,34 +148,56 @@ test("filterPullRequests filters by active project and tab role", async () => {
   );
 });
 
-test("pulls.css and onboarding.css use zero raw hex colors, valid tokens, and honor reduced motion", () => {
-  const tokensCss = fs.readFileSync(
-    path.join(rootDir, "src/theme/generated/tokens.css"),
-    "utf8",
-  );
+test("pulls.css and onboarding CSS use zero raw hex colors, valid tokens, and honor reduced motion", () => {
+  const tokensCss = fs.readFileSync(path.join(rootDir, "src/theme/generated/tokens.css"), "utf8");
   const definedTokens = new Set(tokensCss.match(/--[a-zA-Z0-9-]+/g) ?? []);
+  const onboardingCssFiles = collectCssFiles(path.join(rootDir, "src/screens/onboarding")).map(
+    (fullPath) => path.relative(rootDir, fullPath),
+  );
+  const cssFiles = ["src/screens/pulls/pulls.css", ...onboardingCssFiles.sort()];
 
-  for (const relPath of [
-    "src/screens/pulls/pulls.css",
-    "src/screens/onboarding/onboarding.css",
-  ]) {
+  const shellRelPath = path.join("src/screens/onboarding", "onboarding.css");
+  assert.ok(cssFiles.includes(shellRelPath), "shared onboarding shell CSS must exist");
+  const shellCss = fs
+    .readFileSync(path.join(rootDir, shellRelPath), "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
+  const sharedOnboardingDefs = new Set(
+    [...shellCss.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]),
+  );
+
+  for (const relPath of cssFiles) {
     const fullPath = path.join(rootDir, relPath);
     assert.equal(fs.existsSync(fullPath), true, `${relPath} must exist`);
     const css = fs.readFileSync(fullPath, "utf8");
     const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
 
     const hexMatches = stripped.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
-    assert.deepEqual(hexMatches, [], `Found raw hex color literals in ${relPath}: ${hexMatches.join(", ")}`);
-
-    const localDefs = new Set(
-      [...stripped.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]),
+    assert.deepEqual(
+      hexMatches,
+      [],
+      `Found raw hex color literals in ${relPath}: ${hexMatches.join(", ")}`,
     );
+
+    const localDefs = new Set([...stripped.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]));
     const refs = [...stripped.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)/g)].map((m) => m[1]);
     assert.ok(refs.length > 0, `${relPath} must reference OpenCore Kripton CSS variables`);
 
-    const missing = [...new Set(refs.filter((name) => !definedTokens.has(name) && !localDefs.has(name)))];
+    const isOnboardingCss = relPath.startsWith(`src/screens/onboarding${path.sep}`);
+    const missing = [
+      ...new Set(
+        refs.filter(
+          (name) =>
+            !definedTokens.has(name) &&
+            !localDefs.has(name) &&
+            !(isOnboardingCss && sharedOnboardingDefs.has(name)),
+        ),
+      ),
+    ];
     assert.deepEqual(missing, [], `Undefined CSS variables in ${relPath}: ${missing.join(", ")}`);
+  }
 
+  for (const relPath of ["src/screens/pulls/pulls.css", "src/screens/onboarding/onboarding.css"]) {
+    const css = fs.readFileSync(path.join(rootDir, relPath), "utf8");
     assert.match(
       css,
       /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/,
@@ -147,31 +212,38 @@ test("all UI and registry icon names referenced in pulls and onboarding componen
   const sourceFiles = [
     "src/screens/pulls/PullRequestsScreen.tsx",
     "src/screens/onboarding/OnboardingModal.tsx",
+    "src/screens/onboarding/steps/WelcomeStep.tsx",
+    "src/screens/onboarding/steps/ProvidersStep.tsx",
+    "src/screens/onboarding/steps/TourStep.tsx",
     "src/screens/onboarding/steps/SignInStep.tsx",
     "src/screens/onboarding/steps/AppearanceStep.tsx",
-    "src/screens/onboarding/steps/ProvidersStep.tsx",
     "src/screens/onboarding/steps/DoneStep.tsx",
   ];
-  const iconAttrRe = /\b(?:icon|iconRight|name)="([a-z0-9-]+)"/g;
+  const componentTagRe = /<[A-Z][A-Za-z0-9]*\b[^>]*>/g;
+  const attrRe = /\b(?:icon|iconRight|name)="([a-z0-9-]+)"/g;
   const seen = [];
 
   for (const rel of sourceFiles) {
     const full = path.join(rootDir, rel);
     assert.equal(fs.existsSync(full), true, `${rel} must exist`);
     const content = fs.readFileSync(full, "utf8");
-    let match;
-    while ((match = iconAttrRe.exec(content)) !== null) {
-      const iconName = match[1];
-      const around = content.slice(match.index, match.index + 80);
-      const isRegistry = /category="registry"/.test(around);
-      const targetDir = isRegistry ? registryDir : uiDir;
-      const folderName = isRegistry ? "registry" : "ui";
-      seen.push(`${rel}:${folderName}/${iconName}`);
-      assert.equal(
-        fs.existsSync(path.join(targetDir, `${iconName}.svg`)),
-        true,
-        `Icon "${iconName}" referenced in ${rel} does not exist at public/kripton-assets/icons/${folderName}/${iconName}.svg`,
-      );
+    let tagMatch;
+    while ((tagMatch = componentTagRe.exec(content)) !== null) {
+      const tag = tagMatch[0];
+      let attrMatch;
+      attrRe.lastIndex = 0;
+      while ((attrMatch = attrRe.exec(tag)) !== null) {
+        const iconName = attrMatch[1];
+        const isRegistry = /category="registry"/.test(tag);
+        const targetDir = isRegistry ? registryDir : uiDir;
+        const folderName = isRegistry ? "registry" : "ui";
+        seen.push(`${rel}:${folderName}/${iconName}`);
+        assert.equal(
+          fs.existsSync(path.join(targetDir, `${iconName}.svg`)),
+          true,
+          `Icon "${iconName}" referenced in ${rel} does not exist at public/kripton-assets/icons/${folderName}/${iconName}.svg`,
+        );
+      }
     }
   }
 
